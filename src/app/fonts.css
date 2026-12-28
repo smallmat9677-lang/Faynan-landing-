@@ -1,0 +1,49 @@
+/*
+ * Sk-Modernist is the profile's sans. Playfair stands in for the profile's
+ * serif, Loretta Display, which needs a web licence: once it is bought, point the
+ * "Faynan Serif" rule at that file and set size-adjust back to 100%.
+ */
+@font-face {
+  font-family: "Faynan Sans";
+  src: url("../assets/fonts/sk-modernist.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Faynan Serif";
+  src: url("../assets/fonts/playfair-display.woff2") format("woff2");
+  font-display: swap;
+  size-adjust: 108%;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../assets/fonts/alexandria-arabic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Alexandria";
+  src: url("../assets/fonts/alexandria-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-200B, U+2010-206F, U+2122;
+}
+/*
+ * What Sk-Modernist does not have: letters with a macron, as in Makānah, and
+ * Arabic words inside English text. A single font-weight holds the variable
+ * font at 300, which matches Sk-Modernist's strokes.
+ */
+@font-face {
+  font-family: "Faynan Companion";
+  src: url("../assets/fonts/alexandria-latin-ext.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0100-02BF, U+1E00-1EFF;
+}
+@font-face {
+  font-family: "Faynan Companion";
+  src: url("../assets/fonts/alexandria-arabic.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
