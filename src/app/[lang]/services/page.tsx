@@ -12,10 +12,10 @@ import { getDictionary, isLocale } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
 
 const RETAINER_ART = [
-  { id: "nasha", art: nasha },
-  { id: "irtiqa", art: irtiqa },
-  { id: "muntaha", art: muntaha },
-];
+  { id: "nasha", art: nasha, life: "bloom" },
+  { id: "irtiqa", art: irtiqa, life: "irtiqa" },
+  { id: "muntaha", art: muntaha, life: "bloom" },
+] as const;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services">): Promise<Metadata> {
   return pageMetadata((await params).lang, "/services", "services");
@@ -30,7 +30,7 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
   return (
     <>
       <section className="page-top services-top">
-        <Scene src={mist} eager />
+        <Scene src={mist} life="grass" eager />
         <div className="wrap split">
           <h1 className="display">
             <Mixed text={t.title} />
@@ -41,12 +41,12 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
 
       <section id="build" className="projects">
         <div className="wrap split">
-          <h2 className="display">
+          <h2 className="display" data-reveal>
             <Mixed text={t.buildTitle} />
           </h2>
           <p className="prose">{t.buildIntro}</p>
         </div>
-        <ul>
+        <ul data-reveal>
           {t.projects.map((project) => (
             <li key={project.name}>
               <h3 className="heading">{project.name}</h3>
@@ -58,17 +58,17 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
 
       <section id="activate" className="levels">
         <div className="levels-top">
-          <Scene src={grass} />
+          <Scene src={grass} life="grass" />
           <div className="wrap">
-            <h2 className="display">
+            <h2 className="display" data-reveal>
               <Mixed text={t.activateTitle} />
             </h2>
             <p className="lead">{t.activateIntro}</p>
           </div>
         </div>
         {t.retainers.map((retainer, i) => (
-          <article key={retainer.latin} className={`level level-${RETAINER_ART[i].id}`}>
-            <Scene src={RETAINER_ART[i].art} sizes="(min-width: 900px) 50vw, 100vw" />
+          <article key={retainer.latin} className={`level level-${RETAINER_ART[i].id}`} data-reveal>
+            <Scene src={RETAINER_ART[i].art} life={RETAINER_ART[i].life} sizes="(min-width: 900px) 50vw, 100vw" />
             <div className="level-copy">
               <h3 className="display">
                 {lang === "ar" ? (

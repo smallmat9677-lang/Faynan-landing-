@@ -42,6 +42,8 @@ export const en = {
     skip: "Skip to content",
     home: "Faynan, home",
     otherLanguage: "العربية",
+    pauseMotion: "Pause motion",
+    playMotion: "Play motion",
   },
   hero: {
     title: "{We build} the commercial engine {Saudi} B2B companies {need to scale}",

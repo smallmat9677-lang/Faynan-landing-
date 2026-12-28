@@ -2,11 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Motion } from "@/components/Motion";
 import { getDictionary, isLocale, LOCALES } from "@/content";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import "../fonts.css";
 import "../globals.css";
+import "../motion.css";
 
 export const viewport: Viewport = { themeColor: "#d6e4f8" };
 
@@ -41,7 +43,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   };
 
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"}>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">
           {t.nav.skip}
@@ -49,6 +51,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <Header lang={lang} nav={t.nav} />
         <main id="main">{children}</main>
         <Footer lang={lang} t={t} />
+        <Motion />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}

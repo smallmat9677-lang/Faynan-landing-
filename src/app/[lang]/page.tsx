@@ -28,6 +28,7 @@ import { Bloom } from "@/components/Bloom";
 import { Closing } from "@/components/Closing";
 import { Dunes } from "@/components/Dunes";
 import { Mixed } from "@/components/Mixed";
+import { MotionToggle } from "@/components/MotionToggle";
 import { Scene } from "@/components/Scene";
 import { Stats } from "@/components/Stats";
 import { getDictionary, isLocale } from "@/content";
@@ -60,7 +61,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <section className="hero">
-        <Scene src={heroWide} portrait={heroPortrait} eager />
+        <Scene src={heroWide} portrait={heroPortrait} life="hero" eager />
         <div className="wrap hero-copy">
           <h1 className="display">
             <Mixed text={t.hero.title} />
@@ -76,13 +77,16 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </Link>
           </div>
         </div>
+        <div className="wrap hero-motion">
+          <MotionToggle pause={t.nav.pauseMotion} play={t.nav.playMotion} />
+        </div>
       </section>
 
       <section className="clients">
-        <h2 className="heading wrap">
+        <h2 className="heading wrap" data-reveal>
           <Mixed text={t.clients.title} />
         </h2>
-        <ul>
+        <ul data-reveal>
           {CLIENTS.map((client) => (
             <li key={client.name}>
               <Image src={client.src} alt={client.name} unoptimized />
@@ -92,10 +96,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="who wrap">
-        <h2 className="display">
+        <h2 className="display" data-reveal>
           <Mixed text={t.who.title} />
         </h2>
-        <div className="prose">
+        <div className="prose" data-reveal>
           {t.who.body.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -111,12 +115,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </Bloom>
 
       <section className="pillars">
-        <h2 className="display wrap">
+        <h2 className="display wrap" data-reveal>
           <Mixed text={t.pillars.title} />
         </h2>
         <ul>
           {t.pillars.items.map((pillar, i) => (
-            <li key={pillar.name}>
+            <li key={pillar.name} data-reveal data-progress>
               <Scene src={PILLAR_ART[i]} sizes="(min-width: 800px) 50vw, 100vw" />
               <div className="wrap">
                 <h3 className="heading">{pillar.name}</h3>
@@ -127,12 +131,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </ul>
       </section>
 
-      <section className="model">
+      <section className="model" data-progress>
         <div className="model-build">
           <Scene src={buildArt} />
           <div className="wrap">
-            <h2 className="giant">{t.model.build.name}</h2>
-            <div className="model-copy">
+            <h2 className="giant" data-reveal="rise">
+              <span>{t.model.build.name}</span>
+            </h2>
+            <div className="model-copy" data-reveal>
               <p className="lead">{t.model.build.tagline}</p>
               <p>{t.model.build.body}</p>
               <Link className="text-link" href={`/${lang}/services#build`}>
@@ -145,8 +151,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <div className="model-activate">
           <Scene src={activateArt} />
           <div className="wrap">
-            <h2 className="giant">{t.model.activate.name}</h2>
-            <div className="model-copy">
+            <h2 className="giant" data-reveal="streak" data-text={t.model.activate.name}>
+              <span>{t.model.activate.name}</span>
+            </h2>
+            <div className="model-copy" data-reveal>
               <p className="lead">{t.model.activate.tagline}</p>
               <p>{t.model.activate.body}</p>
               <Link className="text-link" href={`/${lang}/services#activate`}>
@@ -160,8 +168,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <section className="method-teaser">
         <div className="wrap split">
-          <h2 className="display">{t.method.title}</h2>
-          <div className="prose">
+          <h2 className="display" data-reveal>
+            <Mixed text={t.method.title} />
+          </h2>
+          <div className="prose" data-reveal>
             <p>{t.method.intro}</p>
             <Link className="text-link" href={`/${lang}/method`}>
               {t.method.link}
@@ -173,9 +183,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="results">
-        <Scene src={fleetooWide} portrait={fleetooPortrait} />
+        <Scene src={fleetooWide} portrait={fleetooPortrait} life="fleetoo" />
         <div className="wrap">
-          <h2 className="display">
+          <h2 className="display" data-reveal>
             <Mixed text={t.fleetoo.teaserTitle} />
           </h2>
           <p className="lead">{t.fleetoo.teaserBody}</p>
@@ -188,13 +198,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="why">
-        <Scene src={whyArt} />
+        <Scene src={whyArt} life="bloom" />
         <div className="wrap">
-          <h2 className="display">
+          <h2 className="display" data-reveal>
             <Mixed text={t.why.title} />
           </h2>
           <p className="lead">{t.why.intro}</p>
-          <ul>
+          <ul data-reveal>
             {t.why.items.map((item) => (
               <li key={item.name}>
                 <h3>{item.name}</h3>

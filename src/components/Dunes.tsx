@@ -6,10 +6,10 @@ import { Scene } from "./Scene";
 export function Dunes({ stages }: { stages: Dictionary["method"]["stages"] }) {
   return (
     <div className="dunes">
-      <Scene src={dunes} />
-      <ol>
-        {stages.map((stage) => (
-          <li key={stage.latin}>
+      <Scene src={dunes} life="dunes" />
+      <ol data-reveal>
+        {stages.map((stage, i) => (
+          <li key={stage.latin} data-reveal-when={i === 0 ? "" : undefined}>
             <span lang="ar" className="arabic">
               {stage.arabic}
             </span>

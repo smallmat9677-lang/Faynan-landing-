@@ -40,6 +40,8 @@ export const ar: Dictionary = {
     skip: "انتقل إلى المحتوى",
     home: "فينان، الصفحة الرئيسية",
     otherLanguage: "English",
+    pauseMotion: "إيقاف الحركة",
+    playMotion: "تشغيل الحركة",
   },
   hero: {
     title: "{نبني} المحرّك التجاري {الذي تحتاجه} شركات B2B السعودية {لتتوسّع}",

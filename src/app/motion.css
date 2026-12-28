@@ -1,0 +1,450 @@
+/*
+ * Movement. Components only mark what moves (data-reveal, data-progress);
+ * Motion.tsx runs them. Everything here is off when the visitor asks for less
+ * motion, and the page is complete without it.
+ */
+
+:root {
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Living artwork, drawn over its own still by LivingArt.tsx */
+.living,
+.living canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.living canvas {
+  display: block;
+}
+[dir="rtl"] .living canvas {
+  transform: scaleX(-1);
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+}
+.hero-motion {
+  display: flex;
+  justify-content: flex-end;
+}
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.motion-toggle:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+/* Between pages */
+.header {
+  view-transition-name: header;
+}
+::view-transition-group(header) {
+  z-index: 1;
+}
+
+.word {
+  display: inline-block;
+}
+
+/* Hover works for everyone; only the easing is motion. */
+.pillars .scene {
+  transition: width 0.7s var(--settle);
+}
+@media (hover: hover) and (min-width: 900px) {
+  .pillars li:hover .scene {
+    width: 46%;
+  }
+}
+@media (hover: hover) {
+  .clients img {
+    transition: scale 0.5s var(--settle);
+  }
+  .clients li:hover img {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The old page stays put underneath until the new one covers it, so nothing flashes. */
+  ::view-transition-old(.page) {
+    animation: page-leave 0.6s linear both;
+  }
+  ::view-transition-new(.page) {
+    animation: page-arrive 0.6s var(--settle) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes page-leave {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes page-arrive {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+  }
+
+  /* Headlines: each word comes into focus, like the flowers */
+  .word {
+    transition:
+      opacity 0.8s ease-out,
+      filter 0.9s ease-out,
+      translate 1s var(--settle);
+    transition-delay: calc(var(--i) * 60ms);
+  }
+  [data-wait] .word {
+    opacity: 0;
+    filter: blur(0.2em);
+    translate: 0 0.35em;
+    transition: none;
+  }
+  h1 .word {
+    animation: focus 1s var(--settle) calc(var(--i) * 60ms) backwards;
+  }
+  h1 ~ :is(.lead, .actions),
+  .page-top .split > :nth-child(2),
+  .case-top .lead {
+    animation: arrive 1s var(--settle) 0.45s backwards;
+  }
+  .hero .actions {
+    animation-delay: 0.6s;
+  }
+  @keyframes focus {
+    from {
+      opacity: 0;
+      filter: blur(0.2em);
+      translate: 0 0.35em;
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+
+  /* Paragraphs and lists follow in turn */
+  :is(.prose, .model-copy, .stats, .why ul, .built ol) > * {
+    transition:
+      opacity 0.9s ease-out,
+      translate 1s var(--settle);
+  }
+  :is(.prose, .model-copy, .stats, .why ul, .built ol)[data-wait] > * {
+    opacity: 0;
+    translate: 0 1.75rem;
+    transition: none;
+  }
+  :is(.prose, .model-copy, .stats, .why ul, .built ol, .projects ul, .clients ul, .dunes ol) > * {
+    --turn: 0;
+    transition-delay: calc(var(--turn) * 90ms) !important;
+  }
+  :is(.prose, .model-copy, .stats, .why ul, .built ol, .projects ul, .clients ul, .dunes ol) > :nth-child(2) {
+    --turn: 1;
+  }
+  :is(.prose, .model-copy, .stats, .why ul, .built ol, .projects ul, .clients ul, .dunes ol) > :nth-child(3) {
+    --turn: 2;
+  }
+  :is(.prose, .why ul, .stats, .projects ul, .clients ul) > :nth-child(4) {
+    --turn: 3;
+  }
+  :is(.why ul, .projects ul, .clients ul) > :nth-child(5) {
+    --turn: 4;
+  }
+  :is(.why ul, .projects ul, .clients ul) > :nth-child(6) {
+    --turn: 5;
+  }
+  :is(.projects ul, .clients ul) > :nth-child(7) {
+    --turn: 6;
+  }
+  :is(.projects ul, .clients ul) > :nth-child(8) {
+    --turn: 7;
+  }
+  .clients ul > :nth-child(9) {
+    --turn: 8;
+  }
+  .clients ul > :nth-child(10) {
+    --turn: 9;
+  }
+
+  /* Clients: each logo is wiped in, in reading direction */
+  .clients li img {
+    clip-path: inset(-5%);
+    transition:
+      clip-path 0.9s var(--settle) calc(var(--turn) * 90ms),
+      scale 0.5s var(--settle);
+  }
+  .clients [data-wait] img {
+    clip-path: inset(-5% 105% -5% -5%);
+    transition: none;
+  }
+  [dir="rtl"] .clients [data-wait] img {
+    clip-path: inset(-5% -5% -5% 105%);
+  }
+
+  /* Pillars: the pattern sweeps in from the edge, then drifts with the scroll */
+  .pillars li > .wrap {
+    transition:
+      opacity 0.9s ease-out,
+      translate 1.1s var(--settle);
+  }
+  .pillars li[data-wait] > .wrap {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition: none;
+  }
+  .pillars .scene {
+    clip-path: inset(0);
+    transition:
+      clip-path 1.4s var(--settle),
+      width 0.7s var(--settle);
+  }
+  .pillars [data-wait] .scene {
+    clip-path: inset(0 0 0 100%);
+    transition: none;
+  }
+  [dir="rtl"] .pillars [data-wait] .scene {
+    clip-path: inset(0 100% 0 0);
+  }
+  .pillars .scene img {
+    scale: 1.3;
+    translate: 0 calc((var(--p, 0.5) - 0.5) * -26%);
+  }
+
+  /* Build & Activate: the flower opens upwards and downwards from the seam */
+  .model > div {
+    overflow: clip;
+  }
+  .model {
+    --open: clamp(0, (var(--p, 1) - 0.2) * 3.4, 1);
+  }
+  .model-build .scene {
+    translate: 0 calc((1 - var(--open)) * 58%);
+  }
+  .model-activate .scene {
+    translate: 0 calc((1 - var(--open)) * -34%);
+  }
+  .giant > span {
+    display: inline-block;
+    transition: translate 1.2s var(--settle);
+  }
+  .giant[data-reveal="rise"] {
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+    overflow: clip;
+  }
+  .giant[data-reveal="rise"][data-wait] > span {
+    translate: 0 115%;
+    transition: none;
+  }
+  /* "Activate" arrives at speed and leaves streaks, as in the profile */
+  .giant[data-reveal="streak"] {
+    position: relative;
+    width: fit-content;
+  }
+  .giant[data-reveal="streak"] > span {
+    transition:
+      translate 1.1s var(--settle),
+      filter 0.9s ease-out,
+      opacity 0.4s;
+  }
+  .giant[data-reveal="streak"]::after {
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: #ef6f5c;
+    white-space: nowrap;
+    opacity: 0;
+    filter: blur(5px);
+    transform-origin: 0 50%;
+    mask-image: repeating-linear-gradient(transparent 0 5%, #000 7% 11%, transparent 13% 16%);
+    transition:
+      opacity 2.2s ease-out,
+      translate 1.8s var(--settle),
+      scale 1.8s var(--settle);
+    translate: 10% 0;
+    scale: 1.12 1;
+  }
+  .giant[data-reveal="streak"][data-wait] > span {
+    opacity: 0;
+    filter: blur(14px);
+    translate: -35% 0;
+    transition: none;
+  }
+  .giant[data-reveal="streak"][data-wait]::after {
+    opacity: 1;
+    translate: -45% 0;
+    scale: 1.5 1;
+    transition: none;
+  }
+  [dir="rtl"] .giant[data-reveal="streak"]::after {
+    transform-origin: 100% 50%;
+    translate: -10% 0;
+  }
+  [dir="rtl"] .giant[data-reveal="streak"][data-wait] > span {
+    translate: 35% 0;
+  }
+  [dir="rtl"] .giant[data-reveal="streak"][data-wait]::after {
+    translate: 45% 0;
+  }
+
+  /* The method: one stage after the other, up the dunes */
+  .dunes li {
+    transition:
+      opacity 1s ease-out,
+      translate 1.3s var(--settle);
+  }
+  .dunes ol > * {
+    transition-delay: calc(var(--turn) * 380ms) !important;
+  }
+  .dunes [data-wait] li {
+    opacity: 0;
+    translate: 0 calc(-100% + 3rem);
+    transition: none;
+  }
+
+  /* Rules draw themselves */
+  :is(.why, .built, .stages, .process) li {
+    position: relative;
+    border-top-color: transparent;
+  }
+  :is(.why, .built, .stages, .process) li::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    margin-top: -1px;
+    background: currentColor;
+    opacity: 0.5;
+    transform-origin: 0 50%;
+    transition: scale 1.4s var(--settle) calc(var(--turn, 0) * 90ms);
+  }
+  [dir="rtl"] :is(.why, .built, .stages, .process) li::before {
+    transform-origin: 100% 50%;
+  }
+  :is(.why, .built) [data-wait] li::before,
+  :is(.stages, .process) li[data-wait]::before {
+    scale: 0 1;
+    transition: none;
+  }
+  :is(.stages, .process) li > * {
+    transition:
+      opacity 0.9s ease-out,
+      translate 1.1s var(--settle);
+  }
+  :is(.stages, .process) li > * + * {
+    transition-delay: 0.12s;
+  }
+  :is(.stages, .process) li[data-wait] > * {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition: none;
+  }
+
+  /* Services: colours rise to fill the grid */
+  .projects li {
+    clip-path: inset(0);
+    transition: clip-path 1s var(--settle);
+  }
+  .projects [data-wait] li {
+    clip-path: inset(100% 0 0);
+    transition: none;
+  }
+  .level-copy {
+    transition:
+      opacity 1s ease-out,
+      translate 1.2s var(--settle);
+  }
+  .level[data-wait] .level-copy {
+    opacity: 0;
+    translate: 0 2.5rem;
+    transition: none;
+  }
+  .level .scene {
+    clip-path: inset(0);
+    transition: clip-path 1.5s var(--settle);
+  }
+  .level[data-wait] .scene {
+    clip-path: inset(0 0 100%);
+    transition: none;
+  }
+  /* The staircase of Irtiqā' is climbed one step at a time */
+  .level-irtiqa .scene {
+    transition: clip-path 1.2s steps(5, end);
+  }
+  .level-irtiqa[data-wait] .scene {
+    clip-path: inset(0 100% 0 0);
+  }
+  [dir="rtl"] .level-irtiqa[data-wait] .scene {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  /* Fleetoo */
+  .case-top .giant {
+    overflow: clip;
+    padding-bottom: 0.1em;
+  }
+  .case-top .giant > span {
+    animation: climb 1.2s var(--settle) backwards;
+  }
+  .case-art {
+    animation: arrive-far 1.5s var(--settle) 0.25s backwards;
+  }
+  @keyframes climb {
+    from {
+      translate: 0 110%;
+    }
+  }
+  @keyframes arrive-far {
+    from {
+      opacity: 0;
+      translate: 0 9rem;
+    }
+  }
+  /* The quote is read out, word by word, by the scroll */
+  .worked blockquote .word {
+    opacity: clamp(0.22, (var(--p, 1) - 0.16) * 46 - var(--i), 1);
+    transition: opacity 0.25s linear;
+  }
+
+  /* Contact: the pixels climb the page in steps */
+  .process > .scene {
+    clip-path: inset(0);
+    transition: clip-path 2.4s steps(14, end);
+  }
+  .process[data-wait] > .scene {
+    clip-path: inset(100% 0 0);
+    transition: none;
+  }
+}

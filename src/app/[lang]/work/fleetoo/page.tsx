@@ -27,7 +27,9 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
     <>
       <section className="case-top">
         <div className="wrap split">
-          <h1 className="giant">{t.title}</h1>
+          <h1 className="giant">
+            <span>{t.title}</span>
+          </h1>
           <p className="lead">{t.intro}</p>
         </div>
         <div className="case-art">
@@ -37,8 +39,10 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
       </section>
 
       <section className="situation wrap">
-        <h2 className="display">{t.situationTitle}</h2>
-        <div className="prose">
+        <h2 className="display" data-reveal>
+          <Mixed text={t.situationTitle} />
+        </h2>
+        <div className="prose" data-reveal>
           {t.situation.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -51,10 +55,10 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
       </section>
 
       <section className="built wrap">
-        <h2 className="display">
+        <h2 className="display" data-reveal>
           <Mixed text={t.builtTitle} />
         </h2>
-        <ol>
+        <ol data-reveal>
           {t.built.map((part) => (
             <li key={part.name}>
               <h3 className="heading">{part.name}</h3>
@@ -65,9 +69,9 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
       </section>
 
       <section className="results">
-        <Scene src={flowerWide} portrait={flowerPortrait} />
+        <Scene src={flowerWide} portrait={flowerPortrait} life="fleetoo" />
         <div className="wrap">
-          <h2 className="display">
+          <h2 className="display" data-reveal>
             <Mixed text={t.resultsTitle} />
           </h2>
           <p className="lead">{t.resultsBody}</p>
@@ -78,15 +82,17 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
       <section className="worked">
         <Scene src={dusk} />
         <div className="wrap">
-          <figure>
-            <blockquote className="display serif">{t.quote}</blockquote>
+          <figure data-progress>
+            <blockquote className="display">
+              <Mixed text={`{${t.quote}}`} />
+            </blockquote>
             <figcaption>{t.quoteBy}</figcaption>
           </figure>
           <div className="split">
-            <h2 className="display">
+            <h2 className="display" data-reveal>
               <Mixed text={t.whyTitle} />
             </h2>
-            <div className="prose">
+            <div className="prose" data-reveal>
               {t.why.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

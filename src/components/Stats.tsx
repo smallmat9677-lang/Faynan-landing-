@@ -1,14 +1,15 @@
 import type { Dictionary } from "@/content";
+import { CountUp } from "./CountUp";
 
 export function Stats({ stats }: { stats: Dictionary["fleetoo"]["stats"] }) {
   return (
-    <dl className="stats">
+    <dl className="stats" data-reveal>
       {stats.map((stat) => (
         <div key={stat.label}>
           <dt>{stat.label}</dt>
           <dd className="stat-value">
             {"unit" in stat && stat.unit && <small>{stat.unit}</small>}
-            <bdi dir="ltr">{stat.value}</bdi>
+            <CountUp value={stat.value} />
           </dd>
           <dd className="stat-note">{stat.note}</dd>
         </div>

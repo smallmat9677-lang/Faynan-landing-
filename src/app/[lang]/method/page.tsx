@@ -22,7 +22,9 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
     <>
       <section className="method-teaser page-top">
         <div className="wrap split">
-          <h1 className="display">{t.title}</h1>
+          <h1 className="display">
+            <Mixed text={t.title} />
+          </h1>
           <div className="prose">
             <p>{t.intro}</p>
             <p>{t.pageIntro}</p>
@@ -35,14 +37,14 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
         <Scene src={night} />
         <div className="wrap">
           <div className="split">
-            <h2 className="display">
+            <h2 className="display" data-reveal>
               <Mixed text={t.pageTitle} />
             </h2>
             <p className="prose">{t.pageNote}</p>
           </div>
           <ol>
             {t.stages.map((stage) => (
-              <li key={stage.latin}>
+              <li key={stage.latin} data-reveal>
                 <h3 className="heading">
                   {lang === "ar" ? (
                     stage.arabic
@@ -68,7 +70,7 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
 
       <section className="principle">
         <div className="wrap">
-          <h2 className="display">
+          <h2 className="display" data-reveal>
             <Mixed text={t.principle} />
           </h2>
           <p className="lead">{t.principleBody}</p>

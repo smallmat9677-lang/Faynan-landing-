@@ -34,16 +34,16 @@ export default async function Contact({ params }: PageProps<"/[lang]/contact">) 
         </div>
       </section>
 
-      <section className="process">
+      <section className="process" data-reveal>
         <Scene src={processArt} />
         <div className="wrap">
-          <h2 className="display">
+          <h2 className="display" data-reveal>
             <Mixed text={process.title} />
           </h2>
           <p className="lead">{process.intro}</p>
           <ol>
             {process.steps.map((step) => (
-              <li key={step.name}>
+              <li key={step.name} data-reveal>
                 <h3 className="heading">{step.name}</h3>
                 <p>{step.body}</p>
               </li>

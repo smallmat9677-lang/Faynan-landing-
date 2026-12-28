@@ -27,6 +27,8 @@ Then open http://localhost:3000. The address without a language goes to `/en` or
 | Arabic copy | `src/content/ar.ts` |
 | Contact email, social links | `src/content/site.ts` |
 | Colours, type, layout | `src/app/globals.css` |
+| Animations and page changes | `src/app/motion.css` |
+| How far the hero flower, sand and dots move | `src/components/living/lives.ts` |
 | Fonts | `src/app/fonts.css` |
 | Client logos | `src/assets/clients`, listed in `src/app/[lang]/page.tsx` |
 

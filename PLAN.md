@@ -32,3 +32,10 @@ Every page exists in English (`/en`) and Arabic (`/ar`).
 3. **Serif font.** The profile uses Loretta Display, which needs a web licence. Playfair stands in for it.
 4. **Contact form delivery.** Needs a Resend key and the domain verified there.
 5. **Domain and hosting.** Not set up yet.
+
+## Motion
+
+- **Living artwork** (`src/components/living`): a small WebGL layer bends the profile artwork itself, guided by masks in `src/assets/masks` (red sways, green is sand, blue flows). The hero flower sways, sand blows off the dunes and orange dots from the logo drift past. The same layer moves the Fleetoo flower, the method dunes, the retainer art and the closing flower. The still picture is always underneath.
+- **Sections** (`src/app/motion.css`, run by `src/components/Motion.tsx`): each section has its own movement, such as headlines coming into focus word by word, "Activate" arriving with streaks, figures counting up and the Irtiqā' staircase opening step by step.
+- **Between pages**: a cross-fade with React's `<ViewTransition>`.
+- **Care**: a pause button in the hero stops all moving artwork, nothing moves when the visitor's device asks for reduced motion, artwork off screen is not drawn, and slow devices draw it at a lower resolution. Without JavaScript the pages are complete.
