@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Clients } from "@/components/Clients";
 import { Closing } from "@/components/Closing";
 import { Film } from "@/components/Film";
+import { Keyed } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import { getDictionary, isLocale } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -25,13 +26,15 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
           <h1 className="display">
             <Mixed text={t.title} />
           </h1>
-          <p className="lead">{t.intro}</p>
+          <p className="lead">
+            <Keyed text={t.intro} />
+          </p>
         </div>
       </section>
 
       <Clients title={dictionary.home.clients} />
 
-      <section className="sectors wrap">
+      <section className="sectors wrap tint-about">
         <h2 className="display" data-reveal>
           <Mixed text={t.sectorsTitle} />
         </h2>
@@ -70,7 +73,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
         </div>
       </section>
 
-      <section className="principles wrap">
+      <section className="principles wrap tint-about">
         <h2 className="display" data-reveal>
           <Mixed text={t.principlesTitle} />
         </h2>

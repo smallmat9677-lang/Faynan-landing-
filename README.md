@@ -36,7 +36,7 @@ Then open http://localhost:3000. The address without a language goes to `/en` or
 
 Each film has two files, `name.webm` and `name.mp4` (720p, soft enough not to need more), without sound and cut so the last frame meets the first. Browsers keep films for a year, so give a changed film a new name.
 
-In a headline, words inside `{braces}` are set in the serif (in Arabic, in the lighter weight).
+Words inside `{braces}` take the section's colour. In a headline they are also set in the serif (in Arabic, in the lighter weight).
 
 ## Put it live on Cloudflare
 

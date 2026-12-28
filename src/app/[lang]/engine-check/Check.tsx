@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/Arrow";
+import { Keyed } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import type { Dictionary, Locale } from "@/content";
 import { CHECK_KEY } from "@/lib/check";
@@ -20,7 +20,6 @@ const BUILT = 5;
 export function Check({ lang, t }: { lang: Locale; t: Dictionary["check"] }) {
   const [answers, setAnswers] = useState<Answer[]>([]);
   const heading = useRef<HTMLHeadingElement>(null);
-  const router = useRouter();
   const total = t.questions.length;
   const done = answers.length === total;
   const question = t.questions[answers.length];
@@ -44,14 +43,14 @@ export function Check({ lang, t }: { lang: Locale; t: Dictionary["check"] }) {
     .sort((a, b) => a.points - b.points)
     .slice(0, 3);
 
-  const send = () => {
+  /** Hands the answers to the contact form, where the visitor can still change them. */
+  const keep = () => {
     const lines = t.questions.map((q, i) => `${q.q} ${t.answers[answers[i]]}`);
     try {
       sessionStorage.setItem(CHECK_KEY, [`${t.summary}:`, ...lines].join("\n"));
     } catch {
       // Without storage the form simply opens empty.
     }
-    router.push(`/${lang}/contact`);
   };
 
   return (
@@ -64,7 +63,9 @@ export function Check({ lang, t }: { lang: Locale; t: Dictionary["check"] }) {
                 <h1 className="display">
                   <Mixed text={t.title} />
                 </h1>
-                <p>{t.intro}</p>
+                <p>
+                  <Keyed text={t.intro} />
+                </p>
               </div>
               <div className="check-question" key={answers.length}>
                 <p>
@@ -126,9 +127,9 @@ export function Check({ lang, t }: { lang: Locale; t: Dictionary["check"] }) {
                 </>
               )}
               <div className="actions">
-                <button type="button" className="button" onClick={send}>
+                <Link className="button" href={`/${lang}/contact`} onClick={keep}>
                   {t.send}
-                </button>
+                </Link>
                 <button type="button" className="check-back" onClick={() => setAnswers([])}>
                   {t.restart}
                 </button>

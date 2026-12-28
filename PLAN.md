@@ -35,7 +35,9 @@ The home page follows the same order: the promise with proof beside it, the prob
 - Every page has its own colour world: cobalt for Brand, periwinkle for Infrastructure, lilac for Demand, poppy orange for Sales, sunset dunes for the method, spring green for Ways to work, plum for About.
 - Dots carry the argument. Each service, the method, ways to work and the usual options have a drawing made of dots that changes when the visitor picks an option. They illustrate the idea and are not client data.
 - Sections meet through halftone dots or pixels, as in the profile.
-- One phrase per headline is set in the serif. Arabic mixes two weights of Alexandria instead.
+- One phrase per headline is set in the serif, in the colour of its section. The words that carry a sentence take a deeper shade of the same colour (`--tint` and `--key` in `globals.css`).
+- One spacing unit, `--section`, sets the space above and below every section.
+- The serif is for Latin only. Arabic mixes two weights of Alexandria instead.
 - Each service has its own colour from the brand palette and a drawing of what it leaves behind.
 - The engine drawing on the home page lets the visitor compare "campaigns first" with "foundation first"; the dots that become customers build the logo's tulip.
 - Arabic mirrors the whole layout, films included.
@@ -45,7 +47,8 @@ The home page follows the same order: the promise with proof beside it, the prob
 - **Films** (`src/components/Film.tsx`, listed in `src/lib/films.ts`): ten, made with Higgsfield, softened afterwards, looping without a cut. The still shows first and the film fades in when it is ready. Films load only near the screen and stop when off it, and one pause button stops them all.
 - **Dot drawings** (`src/components/DotScene.tsx`, shapes in `src/lib/scenes.ts`): each moves to the next state by itself until the visitor chooses, runs only while on screen, and has a pause button.
 - **Sections** (`src/app/motion.css`, run by `src/components/Motion.tsx`): the first headline comes into focus, sections rise once, figures count up.
-- **Between pages**: a cross-fade with React's `<ViewTransition>`.
+- **Between pages** (`src/components/Passage.tsx`): dots gather into the flower of the logo, in the colours of the page that is coming, and drift apart when it is there. It takes about a second and a half; on a slow connection the flower waits. The back button and visitors who prefer less motion skip it.
+- **Client logos**: wiped in one after the other, in reading direction.
 - **Care**: with reduced motion on, films stay still and drawings show their finished picture. Without JavaScript the pages are complete.
 
 ## Hosting

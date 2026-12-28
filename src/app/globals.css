@@ -16,7 +16,7 @@
   --arabic: "Alexandria", system-ui, sans-serif;
 
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --section: clamp(5rem, 9vw, 9rem);
+  --section: clamp(3.25rem, 5.5vw, 5rem);
   --radius: 1rem;
 }
 
@@ -107,6 +107,14 @@ button {
   font-family: var(--serif);
   letter-spacing: -0.015em;
 }
+/* Colour for meaning: the turn of a title and the words that carry a sentence. */
+:is(.display, .heading, h2) .serif {
+  color: var(--tint);
+}
+.key {
+  color: var(--key);
+  font-weight: 500;
+}
 [lang="ar"] {
   font-family: var(--arabic);
   letter-spacing: 0;
@@ -128,7 +136,7 @@ button {
 }
 [dir="rtl"] .serif {
   font-family: var(--arabic);
-  font-weight: 250;
+  font-weight: 325;
 }
 
 /* Layout */
@@ -347,6 +355,102 @@ a:hover > * > .arrow {
   --glow-b: #ffa98a;
   --glow-c: #ffd58f;
 }
+.world-home {
+  --ground: #cfdcf7;
+  --glow-a: #ffffff;
+  --glow-b: #ffc3a6;
+  --glow-c: #dcc8f6;
+}
+.world-night {
+  --ground: #0f1548;
+  --glow-a: #2a49a8;
+  --glow-b: #1c7f9c;
+  --glow-c: #331d6e;
+}
+.world-plum {
+  --ground: #3a1742;
+  --glow-a: #7a2f78;
+  --glow-b: #a84a4f;
+  --glow-c: #251048;
+}
+
+/*
+ * Words in colour. --tint is for titles, --key for running text, where it has to be
+ * a little deeper to stay easy to read. Both follow the colour world of the section.
+ */
+:root,
+.start {
+  --tint: #dd4413;
+  --key: #bd370c;
+}
+/* Over a picture the same orange has to be deeper. */
+:is(.hero, .closing) {
+  --tint: #b9340a;
+  --key: #972804;
+}
+:is(.engine, .contact, .world-ways, .tint-ways) {
+  --tint: #6036b8;
+  --key: #552daa;
+}
+:is(.services, .world-infrastructure, .tint-infrastructure, .worked, .built) {
+  --tint: #3345cf;
+  --key: #26349f;
+}
+:is(.choice, .world-demand, .tint-demand) {
+  --tint: #9a2fae;
+  --key: #7a2090;
+}
+:is(.world-sales, .tint-sales, .world-method, .stages, .check) {
+  --tint: #bd3115;
+  --key: #8f220a;
+}
+.tint-brand {
+  --tint: #4453d6;
+  --key: #3a48c4;
+}
+.tint-about {
+  --tint: #a5317c;
+  --key: #93286d;
+}
+.process {
+  --tint: #17794f;
+  --key: #146a45;
+}
+:is(.world-brand, .principle, .models article + article) {
+  --tint: #ffbccb;
+  --key: #ffe3a8;
+}
+:is(.about-top, .service-proof) {
+  --tint: #ffb77a;
+  --key: #ffc798;
+}
+.results {
+  --tint: #8ceaf5;
+  --key: #a6eff8;
+}
+.fit-yes {
+  --tint: #12633f;
+}
+.fit-no {
+  --tint: #3345cf;
+}
+/* Here the title stands on the flower itself. */
+@media (max-width: 1279px) {
+  .results {
+    --tint: #cdf8fc;
+  }
+}
+:is(
+  .sectors h3,
+  .principles h3,
+  .deliverables h3,
+  .levels h3 .display,
+  .stat-value,
+  .process h3::before
+) {
+  color: var(--tint);
+}
+
 /* Starts in the plain colour, so the picture above runs into it without an edge. */
 .world-scene {
   --veil: var(--ground);
@@ -728,44 +832,51 @@ a:hover > * > .arrow {
   }
 }
 
-/* Clients */
+/* Clients: a field of light and lighter squares, edge to edge */
 .clients {
-  padding-block: clamp(3rem, 5vw, 4.5rem);
-}
-.clients h2 {
-  color: var(--soft);
+  --tint: #a32e08;
+  padding-top: clamp(2.5rem, 4vw, 3.75rem);
+  background:
+    var(--grain), linear-gradient(170deg, #fbdccb 0%, #f3e9dc 38%, #cfe6d6 100%);
 }
 .clients ul {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.25rem 2rem;
-  align-items: center;
-  margin-top: 2rem;
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+}
+.clients li {
+  display: grid;
+  place-items: center;
+  min-height: clamp(6.5rem, 11vw, 10rem);
+  padding: 1rem;
+}
+.clients li:nth-child(4n + 1),
+.clients li:nth-child(4n) {
+  background: rgb(255 255 255 / 0.34);
 }
 .clients img {
-  display: block;
   width: auto;
-  max-width: 100%;
-  height: 2.25rem;
-  object-fit: contain;
-  object-position: 0 50%;
-  filter: grayscale(1) brightness(0.55);
+  max-width: 78%;
+  height: auto;
 }
-[dir="rtl"] .clients img {
-  object-position: 100% 50%;
-}
-@media (min-width: 700px) {
+@media (min-width: 800px) {
   .clients ul {
     grid-template-columns: repeat(5, 1fr);
+  }
+  .clients li:nth-child(n) {
+    background: none;
+  }
+  .clients li:nth-child(odd) {
+    background: rgb(255 255 255 / 0.34);
   }
 }
 
 /* Home: where growth leaks */
 .leaks {
-  padding-block: var(--section) calc(var(--section) + 6rem);
+  padding-block: var(--section) calc(var(--section) + 5rem);
 }
 .leaks ul {
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.25rem);
 }
 .leaks a {
   display: grid;
@@ -944,7 +1055,7 @@ a:hover > * > .arrow {
 .tiles {
   display: grid;
   gap: 1.25rem;
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.25rem);
 }
 .page-top + .services .tiles {
   margin-top: 0;
@@ -1140,7 +1251,7 @@ blockquote::after {
   display: grid;
   gap: 2rem 4rem;
   align-items: center;
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.25rem);
 }
 .choice .scene-picture canvas {
   height: clamp(22rem, 40vw, 38rem);
@@ -1212,7 +1323,7 @@ blockquote::after {
 }
 .start ol {
   display: grid;
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.25rem);
 }
 .start li {
   position: relative;
@@ -1278,7 +1389,7 @@ blockquote::after {
 .closing {
   display: flex;
   min-height: min(100svh, 54rem);
-  padding-block: clamp(5rem, 9vw, 8rem) 24rem;
+  padding-block: clamp(3.75rem, 6vw, 5.5rem) 24rem;
   background: #efe2dc;
 }
 .closing .display {
@@ -1367,6 +1478,9 @@ blockquote::after {
   .service-top .lead {
     max-width: 21em;
   }
+  .service-top .display {
+    max-width: 9.5em;
+  }
 }
 .service-top .actions {
   margin-top: 2rem;
@@ -1410,7 +1524,7 @@ blockquote::after {
   justify-self: start;
 }
 .service-proof {
-  padding-block: clamp(4rem, 7vw, 7rem);
+  padding-block: var(--section);
   background: var(--night);
   color: #fff;
 }
@@ -1491,17 +1605,20 @@ blockquote::after {
 .levels > ol {
   display: grid;
   gap: 3.5rem 3rem;
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.25rem);
 }
 .levels > ol > li {
   padding-top: 1.5rem;
-  border-top: 3px solid var(--orange);
+  border-top: 3px solid var(--tint);
+}
+.levels > ol > li:nth-child(1) {
+  --tint: #dd4413;
 }
 .levels > ol > li:nth-child(2) {
-  border-color: var(--navy);
+  --tint: #3345cf;
 }
 .levels > ol > li:nth-child(3) {
-  border-color: var(--ink);
+  --tint: #6a3fc4;
 }
 .levels h3 .display {
   display: block;
@@ -1532,7 +1649,7 @@ blockquote::after {
   background-color: var(--ground);
 }
 .process ol {
-  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 3.5vw, 3.25rem);
   counter-reset: step;
 }
 .process li {
@@ -1733,7 +1850,7 @@ blockquote::after {
   color: var(--soft);
 }
 .principle {
-  padding-block: clamp(4rem, 7vw, 7rem);
+  padding-block: var(--section);
   background: var(--navy);
   color: #fff;
 }
@@ -2171,4 +2288,26 @@ blockquote::after {
   *::after {
     transition: none !important;
   }
+}
+
+/* Between two pages: the flower of the logo builds itself while the next page loads */
+.passage {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background:
+    var(--grain),
+    radial-gradient(70% 60% at 22% 18%, var(--glow-a), transparent 70%),
+    radial-gradient(75% 65% at 82% 84%, var(--glow-b), transparent 72%),
+    radial-gradient(60% 60% at 88% 10%, var(--glow-c), transparent 70%),
+    var(--ground);
+}
+/* Otherwise the change of page would lift the header above the flower. */
+body:has(> .passage) .header {
+  view-transition-name: none;
+}
+.passage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }

@@ -42,6 +42,24 @@
     }
   }
 
+  /* The flower between two pages; Passage.tsx keeps these times */
+  .passage {
+    animation: page-arrive 0.24s ease-out;
+    transition: opacity 0.52s ease-in-out;
+  }
+  .passage[data-continued] {
+    animation: none;
+  }
+  .passage[data-leaving] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* The new page waits with its own entrance until the flower has opened. */
+  body:has(> .passage:not([data-leaving]))
+    :is(h1 .word, h1 ~ :is(.lead, .actions)) {
+    animation-play-state: paused;
+  }
+
   /* Sections rise into place once, as they come into view */
   [data-reveal] {
     transition:
@@ -77,6 +95,24 @@
   }
   .tiles > :nth-child(4) {
     transition-delay: 0.24s;
+  }
+
+  /* Clients: each logo is wiped in, in reading direction */
+  .clients li img {
+    clip-path: inset(-5%);
+    transition:
+      clip-path 0.9s var(--settle) calc(var(--turn) * 90ms),
+      scale 0.5s var(--settle);
+  }
+  .clients [data-wait] img {
+    clip-path: inset(-5% 105% -5% -5%);
+    transition: none;
+  }
+  [dir="rtl"] .clients [data-wait] img {
+    clip-path: inset(-5% -5% -5% 105%);
+  }
+  .clients li:hover img {
+    scale: 1.08;
   }
 
   /* The first headline comes into focus word by word */

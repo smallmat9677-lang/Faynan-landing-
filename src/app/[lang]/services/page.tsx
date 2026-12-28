@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Arrow";
 import { Closing } from "@/components/Closing";
+import { Keyed } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import { ServiceTiles } from "@/components/ServiceTiles";
 import { getDictionary, isLocale } from "@/content";
@@ -23,7 +24,9 @@ export default async function Services({ params }: PageProps<"/[lang]/services">
         <h1 className="display">
           <Mixed text={t.offers.title} />
         </h1>
-        <p className="lead">{t.offers.intro}</p>
+        <p className="lead">
+          <Keyed text={t.offers.intro} />
+        </p>
         <Link className="text-link" href={`/${lang}/ways-to-work`}>
           {t.nav.ways}
           <Arrow />

@@ -1,6 +1,6 @@
 /**
  * English copy. Facts come from the Faynan company profile, December 2026.
- * Words inside {braces} in a headline are set in the serif.
+ * Words inside {braces} take the section's colour, and in a headline the serif.
  */
 export const en = {
   meta: {
@@ -91,7 +91,7 @@ export const en = {
   home: {
     hero: {
       title: "Your offer is proven. Now build the engine {that sells it.}",
-      lead: "Faynan is a B2B marketing agency in Riyadh. Our senior operators build your brand, website, CRM, demand and sales material as one system, then hand it to you.",
+      lead: "Faynan is a B2B marketing agency in Riyadh. Our senior operators build your brand, website, CRM, demand and sales material as {one system}, then {hand it to you.}",
       primary: "Book an introductory call",
       secondary: "Check your engine in 3 minutes",
       proof: [
@@ -101,38 +101,39 @@ export const en = {
       ],
       proofLink: "What we built for Fleetoo",
     },
-    clients: "Trusted by 10+ Saudi B2B brands",
+    clients: "{Trusted by} 10+ Saudi B2B brands",
     leaks: {
       title: "Growth rarely stops. {It leaks.}",
-      intro: "Which of these have you said in the last month? Each one points to a part of the engine that is missing.",
+      intro:
+        "Which of these have you said in the last month? Each one points to {a part of the engine that is missing.}",
       items: [
         {
-          said: "When the ads stop, the leads stop.",
+          said: "When the ads stop, {the leads stop.}",
           build: "Founder-led content and organic demand",
           service: "demand",
         },
         {
-          said: "People visit our website and leave without a word.",
+          said: "People visit our website and {leave without a word.}",
           build: "Website & conversion layer",
           service: "infrastructure",
         },
         {
-          said: "Leads come in, then go quiet. Nobody knows who should call.",
+          said: "Leads come in, {then go quiet.} Nobody knows who should call.",
           build: "CRM & SDR operations",
           service: "infrastructure",
         },
         {
-          said: "Buyers compare us on price, because we sound like everyone else.",
+          said: "Buyers {compare us on price,} because we sound like everyone else.",
           build: "Positioning and brand system",
           service: "brand",
         },
         {
-          said: "Deals only close when the founder is in the room.",
+          said: "Deals only close when {the founder is in the room.}",
           build: "Sales enablement system",
           service: "sales",
         },
         {
-          said: "We can’t say which channel brought our last five customers.",
+          said: "We {can’t say which channel} brought our last five customers.",
           build: "Analytics & reporting layer",
           service: "infrastructure",
         },
@@ -140,7 +141,7 @@ export const en = {
     },
     engine: {
       title: "The order {decides the result}",
-      body: "Most agencies sell amplification first. We build what captures and converts demand, and only then pay to amplify it. Try both.",
+      body: "Most agencies sell amplification first. We build {what captures and converts demand,} and only then pay to amplify it. Try both.",
       gates: ["Website", "CRM", "Sales"],
       end: "Customers",
       choose: "Choose what is built first",
@@ -158,17 +159,17 @@ export const en = {
     },
     services: {
       title: "Four parts, {one engine}",
-      intro: "Start with the part that is leaking, or have all four built together by the same team.",
+      intro: "Start with {the part that is leaking,} or have all four built together by the same team.",
     },
     results: {
       title: "Fleetoo had the product. {We built the engine.}",
-      body: "Fleetoo is a fleet management platform built in Riyadh for the Saudi market. What it didn’t have was market infrastructure, a founder brand or sales enablement.",
+      body: "Fleetoo is a fleet management platform built in Riyadh for the Saudi market. What it didn’t have was {market infrastructure, a founder brand or sales enablement.}",
       link: "Read the case study",
     },
     choice: {
       title: "The usual options {solve one piece}",
       intro:
-        "At this stage, most companies choose between three hires. Here is what each one gives you, and what you still have to find.",
+        "At this stage, most companies choose between three hires. Here is what each one gives you, and {what you still have to find.}",
       gives: "You get",
       missing: "Still missing",
       options: [
@@ -197,7 +198,7 @@ export const en = {
     },
     start: {
       title: "First deliverables {within 30 days of kickoff}",
-      intro: "Five clear steps, so we only start when the fit is right for both sides.",
+      intro: "Five clear steps, so we only start {when the fit is right for both sides.}",
       link: "See every step in detail",
       steps: [
         { name: "Introductory call", time: "30–45 minutes" },
@@ -212,7 +213,7 @@ export const en = {
   scenes: {
     brand: {
       title: "Three versions of you, {or one}",
-      body: "When the website, the deck and LinkedIn each tell their own story, buyers have to guess which one is true. Switch between the two.",
+      body: "When the website, the deck and LinkedIn each tell their own story, buyers have to {guess which one is true.} Switch between the two.",
       choose: "Choose how the company presents itself",
       states: [
         {
@@ -229,7 +230,7 @@ export const en = {
     },
     infrastructure: {
       title: "Same enquiries, {different ending}",
-      body: "The same people get in touch in both pictures. What changes is whether anyone follows up.",
+      body: "The same people get in touch in both pictures. What changes is {whether anyone follows up.}",
       choose: "Choose where enquiries land",
       states: [
         {
@@ -239,14 +240,15 @@ export const en = {
         },
         {
           name: "One CRM",
-          caption: "Every enquiry has an owner, a stage and a next step, and you can see where each customer came from.",
+          caption:
+            "Every enquiry has an owner, a stage and a next step, and you can see where each customer came from.",
           labels: ["Visitor", "Enquiry", "Qualified", "Won"],
         },
       ],
     },
     demand: {
       title: "Rented attention, {or standing that grows}",
-      body: "Twelve months of leads, drawn two ways. This illustrates the principle. It isn’t client data.",
+      body: "{Twelve months of leads,} drawn two ways. This illustrates the principle. It isn’t client data.",
       choose: "Choose how demand is built",
       states: [
         {
@@ -263,7 +265,7 @@ export const en = {
     },
     sales: {
       title: "One person closing, {or a whole team}",
-      body: "Each square is a deal. Watch where they wait.",
+      body: "Each square is a deal. Watch {where they wait.}",
       choose: "Choose who closes",
       states: [
         {
@@ -306,12 +308,12 @@ export const en = {
   },
   offers: {
     title: "Four parts {of one commercial engine}",
-    intro: "Each part works on its own. Built together, each one makes the next stronger.",
-    signsTitle: "You need this if",
+    intro: "Each part works on its own. Built together, {each one makes the next stronger.}",
+    signsTitle: "{You need this} if",
     deliverablesTitle: "What {you get}",
-    proofTitle: "What we built for Fleetoo",
+    proofTitle: "What we built {for Fleetoo}",
     howTitle: "How it runs",
-    otherTitle: "The other parts of the engine",
+    otherTitle: "The other parts {of the engine}",
     explore: "Explore",
     items: {
       brand: {
@@ -319,11 +321,11 @@ export const en = {
         line: "Who you are, what you stand for, and why the market should care.",
         short: "Positioning, messaging, identity, Arabic and English",
         title: "Be the company {buyers can describe}",
-        lead: "We define your place in the market, then build the verbal and visual system that says it the same way everywhere. Every later activity gets sharper.",
+        lead: "We define your place in the market, then build the verbal and visual system that says it {the same way everywhere.} Every later activity gets sharper.",
         signs: [
-          "Buyers compare you on price because the difference isn’t clear.",
-          "Your website, deck and LinkedIn describe three different companies.",
-          "Your Arabic reads like a translation of your English, or the other way round.",
+          "Buyers compare you on price because {the difference isn’t clear.}",
+          "Your website, deck and LinkedIn describe {three different companies.}",
+          "Your Arabic {reads like a translation} of your English, or the other way round.",
         ],
         deliverables: [
           {
@@ -354,11 +356,11 @@ export const en = {
         line: "The website, CRM, SEO and reporting that capture and convert demand.",
         short: "Website, CRM, SDR operations, SEO, reporting",
         title: "Catch the demand {you already have}",
-        lead: "Website, CRM, SEO and reporting built as one system, so every enquiry has somewhere to land, someone who owns it and a source you can trace.",
+        lead: "Website, CRM, SEO and reporting built as one system, so every enquiry has {somewhere to land, someone who owns it and a source you can trace.}",
         signs: [
-          "You pay for traffic that leaves without getting in touch.",
-          "Enquiries sit in inboxes, WhatsApp chats and spreadsheets.",
-          "You can’t say which channel brought your last five customers.",
+          "You pay for traffic that {leaves without getting in touch.}",
+          "Enquiries sit in {inboxes, WhatsApp chats and spreadsheets.}",
+          "You {can’t say which channel} brought your last five customers.",
         ],
         deliverables: [
           {
@@ -385,11 +387,11 @@ export const en = {
         line: "The monthly motion that keeps the market thinking of you.",
         short: "Founder content, organic, events, paid acquisition",
         title: "Be remembered {before buyers are ready}",
-        lead: "B2B buyers take months to decide. We keep you visible the whole time, with content, events and paid acquisition that run on top of a foundation able to convert them.",
+        lead: "B2B buyers take months to decide. We keep you {visible the whole time,} with content, events and paid acquisition that run on top of a foundation able to convert them.",
         signs: [
-          "When the ads stop, the leads stop.",
-          "Your founders know the market well, and the market has never heard it from them.",
-          "You post often and can’t name a deal that came from it.",
+          "When the ads stop, {the leads stop.}",
+          "Your founders know the market well, and {the market has never heard it from them.}",
+          "You post often and {can’t name a deal} that came from it.",
         ],
         deliverables: [
           {
@@ -424,11 +426,11 @@ export const en = {
         line: "The material that turns attention into revenue and capital.",
         short: "Sales deck, playbook, case studies, investor documents",
         title: "Close deals {without the founder in the room}",
-        lead: "Everything your sales team needs to sell on its own, and everything an investor will ask to see, built for teams and not just founders.",
+        lead: "Everything your sales team needs to sell on its own, and everything an investor will ask to see, {built for teams and not just founders.}",
         signs: [
-          "Every salesperson uses a different deck.",
-          "Good conversations end in “send me something”, and there is nothing good to send.",
-          "A funding round is close and the story lives in the founder’s head.",
+          "Every salesperson uses {a different deck.}",
+          "Good conversations end in “send me something”, and there is {nothing good to send.}",
+          "A funding round is close and the story {lives in the founder’s head.}",
         ],
         deliverables: [
           {
@@ -451,7 +453,7 @@ export const en = {
   ways: {
     title: "Own the foundation. {Then keep it moving.}",
     intro:
-      "There are two ways to work with us, and they fit together. Build projects create assets you own. Retainers run the monthly motion on top of them.",
+      "There are two ways to work with us, and they fit together. Build projects create {assets you own.} Retainers run {the monthly motion} on top of them.",
     build: {
       name: "Build",
       tagline: "A complete asset, yours at the end.",
@@ -470,7 +472,7 @@ export const en = {
     },
     levelsTitle: "Three retainer levels, {by where you are}",
     levelsIntro:
-      "Each level builds on the one before it. The right one depends on your foundation and on the pace of growth you are committing to.",
+      "{Each level builds on the one before it.} The right one depends on your foundation and on the pace of growth you are committing to.",
     includes: "Includes",
     retainers: [
       {
@@ -546,7 +548,7 @@ export const en = {
   about: {
     title: "Senior operators, one engine, {a few clients a year}",
     intro:
-      "Faynan is a marketing partner for B2B companies in the Kingdom. We work with companies that have proven their offer, with customers who pay and come back, and are now preparing to scale.",
+      "Faynan is a marketing partner for B2B companies in the Kingdom. We work with companies that have {proven their offer,} with customers who pay and come back, and are now preparing to scale.",
     sectorsTitle: "Who {we work with}",
     sectors: [
       {
@@ -562,13 +564,13 @@ export const en = {
         body: "You win on reputation and relationships. You need that standing to be visible to buyers who haven’t met you yet.",
       },
     ],
-    fitTitle: "We are a good fit if",
+    fitTitle: "We are {a good fit} if",
     fit: [
       "Your customers pay and come back.",
       "You want to own what gets built.",
       "Someone on your side can make decisions with us.",
     ],
-    notTitle: "We are not the right team if",
+    notTitle: "We are {not the right team} if",
     not: [
       "You sell to consumers or run retail.",
       "You are still testing whether anyone wants the offer.",
@@ -605,7 +607,7 @@ export const en = {
   check: {
     title: "Where is your {engine leaking?}",
     intro:
-      "Nine questions, about three minutes. You will see which part to build first. Your answers stay in this browser unless you choose to send them to us.",
+      "Nine questions, about three minutes. You will see {which part to build first.} Your answers stay in this browser unless you choose to send them to us.",
     of: "of",
     question: "Question",
     answers: { yes: "Yes", partly: "Partly", no: "No" },
@@ -726,7 +728,7 @@ export const en = {
   },
   closing: {
     title: "One flower is a campaign. {A valley takes a system.}",
-    body: "Tell us where you are. The first conversation takes 30 to 45 minutes.",
+    body: "Tell us where you are. The first conversation takes {30 to 45 minutes.}",
     cta: "Book an introductory call",
     secondary: "Or check your engine first",
   },
@@ -739,14 +741,14 @@ export const en = {
     contact: "Contact",
   },
   method: {
-    title: "The Makānah Method™",
-    intro: "Makānah (مكانة) means standing: the place a company holds in the minds of the people who buy from it.",
+    title: "The {Makānah} Method™",
+    intro: "Makānah (مكانة) means {standing:} the place a company holds in the minds of the people who buy from it.",
     link: "How the method works",
     pageTitle: "From existence {to demand}",
     pageIntro:
-      "Every Faynan engagement runs through the Makānah Method™, our operating model for building B2B brands the market notices, remembers, and chooses.",
+      "Every Faynan engagement runs through the Makānah Method™, our operating model for building B2B brands the market {notices, remembers, and chooses.}",
     pageNote:
-      "The method moves through named stages, each with its own deliverables and milestones. You always know which stage you’re in, and what comes next.",
+      "The method moves through named stages, each with its own deliverables and milestones. You always know {which stage you’re in, and what comes next.}",
     stages: [
       {
         arabic: "وجود",
@@ -771,7 +773,7 @@ export const en = {
       },
     ],
     principle: "{Foundation before} amplification",
-    principleBody: "We build what captures demand before we pay to amplify it.",
+    principleBody: "We build {what captures demand} before we pay to amplify it.",
   },
   fleetoo: {
     teaserTitle: "{What the engine} produced for Fleetoo",
@@ -779,11 +781,11 @@ export const en = {
       "Fleetoo is a fleet management platform built in Riyadh for the Saudi market. It had the product. We built the commercial motion to match it.",
     link: "Read the case study",
     title: "Fleetoo",
-    intro: "From product to revenue: building the commercial engine behind a Saudi B2B SaaS company.",
+    intro: "{From product to revenue:} building the commercial engine behind a Saudi B2B SaaS company.",
     situationTitle: "The situation",
     situation: [
-      "Fleetoo is a fleet management platform, built in Riyadh for the Saudi market. It is a deeply moated product with native local regulatory integrations (ZATCA, TAM, Transport Authority) that international competitors couldn’t replicate without 12–18 months of localisation work.",
-      "What Fleetoo did not have was a commercial motion to match the product. The engine that converts a great product into a business hadn’t been built yet.",
+      "Fleetoo is a fleet management platform, built in Riyadh for the Saudi market. It is a deeply moated product with native local regulatory integrations (ZATCA, TAM, Transport Authority) that {international competitors couldn’t replicate} without 12–18 months of localisation work.",
+      "What Fleetoo did not have was {a commercial motion to match the product.} The engine that converts a great product into a business hadn’t been built yet.",
     ],
     gaps: [
       "No market infrastructure",
@@ -837,15 +839,15 @@ export const en = {
     quoteBy: "Ahmed Adlan, Co-founder & CEO, Fleetoo",
     whyTitle: "Why it worked",
     why: [
-      "Most agencies sell amplification first. They run campaigns, produce content, book impressions, before the website can convert, before the CRM can retain, before the sales team can close. The result is leakage: attention paid for, but not captured.",
-      "With Fleetoo, we worked in the opposite order. Infrastructure first: the plumbing that captures and converts demand. Only then did we apply demand generation and standing programs. The SEO curve is the proof: flat through the foundation months, then steepening sharply once the system was in place.",
-      "The result is a commercial engine where every input compounds. Content produces leads that enter a CRM that feeds a sales team running a deck that closes contracts. Each piece reinforces the next.",
+      "Most agencies sell amplification first. They run campaigns, produce content, book impressions, before the website can convert, before the CRM can retain, before the sales team can close. The result is leakage: {attention paid for, but not captured.}",
+      "With Fleetoo, we worked in {the opposite order.} Infrastructure first: the plumbing that captures and converts demand. Only then did we apply demand generation and standing programs. The SEO curve is the proof: flat through the foundation months, then steepening sharply once the system was in place.",
+      "The result is a commercial engine where {every input compounds.} Content produces leads that enter a CRM that feeds a sales team running a deck that closes contracts. Each piece reinforces the next.",
     ],
   },
   process: {
     title: "How we start {together}",
     intro:
-      "Every engagement moves through five clear stages. It ensures, for both sides, that we only start working together when the fit is right in both directions.",
+      "Every engagement moves through five clear stages. It ensures, for both sides, that we only start working together {when the fit is right in both directions.}",
     steps: [
       {
         name: "Introductory call",
@@ -871,7 +873,7 @@ export const en = {
   },
   contact: {
     title: "{Tell us} where you are",
-    intro: "We’ll reply to arrange a first 30–45 minute conversation.",
+    intro: "We’ll reply to arrange {a first 30–45 minute conversation.}",
     name: "Your name",
     company: "Company",
     email: "Work email",

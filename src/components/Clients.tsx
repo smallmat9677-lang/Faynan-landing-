@@ -9,6 +9,7 @@ import jeetak from "@/assets/clients/jeetak.svg";
 import morashid from "@/assets/clients/morashid.svg";
 import reeva from "@/assets/clients/reeva.svg";
 import virtualGreens from "@/assets/clients/virtual-greens.svg";
+import { Mixed } from "./Mixed";
 
 const CLIENTS = [
   { src: fleetoo, name: "Fleetoo" },
@@ -23,13 +24,16 @@ const CLIENTS = [
   { src: virtualGreens, name: "The Virtual Greens" },
 ];
 
+/** The logos in a field of light and lighter squares, wiped in one after the other. */
 export function Clients({ title }: { title: string }) {
   return (
-    <section className="clients wrap">
-      <h2>{title}</h2>
-      <ul>
-        {CLIENTS.map((client) => (
-          <li key={client.name}>
+    <section className="clients">
+      <h2 className="heading wrap" data-reveal>
+        <Mixed text={title} />
+      </h2>
+      <ul data-reveal>
+        {CLIENTS.map((client, i) => (
+          <li key={client.name} style={{ "--turn": i } as React.CSSProperties}>
             <Image src={client.src} alt={client.name} unoptimized />
           </li>
         ))}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
+import { Passage } from "@/components/Passage";
 import { getDictionary, isLocale, LOCALES } from "@/content";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -68,6 +69,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <main id="main">{children}</main>
         <Footer lang={lang} t={t} />
         <Motion />
+        <Passage />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

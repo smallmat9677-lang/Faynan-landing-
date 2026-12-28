@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Closing } from "@/components/Closing";
 import { DotScene } from "@/components/DotScene";
 import { Film } from "@/components/Film";
+import { Keyed } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import { getDictionary, isLocale } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -25,7 +26,9 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
           <h1 className="display">
             <Mixed text={t.title} />
           </h1>
-          <p className="lead">{t.intro}</p>
+          <p className="lead">
+            <Keyed text={t.intro} />
+          </p>
         </div>
       </section>
 
@@ -36,8 +39,12 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
               <Mixed text={t.pageTitle} />
             </h2>
             <div>
-              <p>{t.pageIntro}</p>
-              <p>{t.pageNote}</p>
+              <p>
+                <Keyed text={t.pageIntro} />
+              </p>
+              <p>
+                <Keyed text={t.pageNote} />
+              </p>
             </div>
           </div>
           <DotScene scene="method" colors={["#ffffff", "#e2431f"]} {...dictionary.scenes.method} />
@@ -68,7 +75,9 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
           <h2 className="display">
             <Mixed text={t.principle} />
           </h2>
-          <p className="lead">{t.principleBody}</p>
+          <p className="lead">
+            <Keyed text={t.principleBody} />
+          </p>
         </div>
       </section>
 

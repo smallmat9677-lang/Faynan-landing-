@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Closing } from "@/components/Closing";
 import { DotScene } from "@/components/DotScene";
 import { Film } from "@/components/Film";
+import { Keyed } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import { getDictionary, isLocale } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -36,7 +37,9 @@ export default async function Ways({ params }: PageProps<"/[lang]/ways-to-work">
           <h1 className="display">
             <Mixed text={t.title} />
           </h1>
-          <p className="lead">{t.intro}</p>
+          <p className="lead">
+            <Keyed text={t.intro} />
+          </p>
         </div>
       </section>
 
@@ -69,12 +72,14 @@ export default async function Ways({ params }: PageProps<"/[lang]/ways-to-work">
         ))}
       </section>
 
-      <section className="levels wrap">
+      <section className="levels wrap tint-ways">
         <div className="section-head" data-reveal>
           <h2 className="display">
             <Mixed text={t.levelsTitle} />
           </h2>
-          <p>{t.levelsIntro}</p>
+          <p>
+            <Keyed text={t.levelsIntro} />
+          </p>
         </div>
         <ol>
           {t.retainers.map((level) => (
@@ -104,7 +109,9 @@ export default async function Ways({ params }: PageProps<"/[lang]/ways-to-work">
             <h2 className="display">
               <Mixed text={process.title} />
             </h2>
-            <p>{process.intro}</p>
+            <p>
+              <Keyed text={process.intro} />
+            </p>
           </div>
           <ol>
             {process.steps.map((step, i) => (
@@ -118,7 +125,7 @@ export default async function Ways({ params }: PageProps<"/[lang]/ways-to-work">
         </div>
       </section>
 
-      <section className="faq wrap">
+      <section className="faq wrap tint-ways">
         <h2 className="display" data-reveal>
           <Mixed text={t.faqTitle} />
         </h2>

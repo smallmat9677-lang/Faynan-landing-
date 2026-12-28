@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import fleetooLogo from "@/assets/brand/fleetoo-white.svg";
 import { Closing } from "@/components/Closing";
 import { Film } from "@/components/Film";
+import { Keyed } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import { Stats } from "@/components/Stats";
 import { getDictionary, isLocale } from "@/content";
@@ -29,7 +30,9 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
             <h1 className="display">
               <Mixed text={dictionary.home.results.title} />
             </h1>
-            <p className="lead">{t.intro}</p>
+            <p className="lead">
+              <Keyed text={t.intro} />
+            </p>
           </div>
           <Stats stats={t.stats} />
           <p className="case-note">{t.resultsBody}</p>
@@ -42,7 +45,9 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
         </h2>
         <div className="prose" data-reveal>
           {t.situation.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>
+              <Keyed text={paragraph} />
+            </p>
           ))}
         </div>
         <ul data-reveal>
@@ -80,7 +85,9 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
             </h2>
             <div className="prose" data-reveal>
               {t.why.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>
+                  <Keyed text={paragraph} />
+                </p>
               ))}
             </div>
           </div>

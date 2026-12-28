@@ -8,6 +8,7 @@ import { Closing } from "@/components/Closing";
 import { Engine } from "@/components/Engine";
 import { Film } from "@/components/Film";
 import { Halftone } from "@/components/Halftone";
+import { Keyed } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import { ServiceTiles } from "@/components/ServiceTiles";
 import { Stats } from "@/components/Stats";
@@ -34,7 +35,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h1 className="display">
             <Mixed text={t.hero.title} />
           </h1>
-          <p className="lead">{t.hero.lead}</p>
+          <p className="lead">
+            <Keyed text={t.hero.lead} />
+          </p>
           <div className="actions">
             <Link className="button" href={`/${lang}/contact`}>
               {t.hero.primary}
@@ -70,13 +73,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 className="display">
             <Mixed text={t.leaks.title} />
           </h2>
-          <p>{t.leaks.intro}</p>
+          <p>
+            <Keyed text={t.leaks.intro} />
+          </p>
         </div>
         <ul>
           {t.leaks.items.map((item) => (
-            <li key={item.said} data-reveal>
+            <li key={item.said} className={`tint-${item.service}`} data-reveal>
               <Link href={serviceHref(lang, item.service)}>
-                <q>{item.said}</q>
+                <q>
+                  <Keyed text={item.said} />
+                </q>
                 <span>
                   {item.build}
                   <Arrow />
@@ -94,7 +101,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 className="display">
               <Mixed text={t.engine.title} />
             </h2>
-            <p>{t.engine.body}</p>
+            <p>
+              <Keyed text={t.engine.body} />
+            </p>
           </div>
           <Engine t={t.engine} />
           <p className="engine-slogan heading" data-reveal>
@@ -108,7 +117,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 className="display">
             <Mixed text={t.services.title} />
           </h2>
-          <p>{t.services.intro}</p>
+          <p>
+            <Keyed text={t.services.intro} />
+          </p>
         </div>
         <ServiceTiles lang={lang} t={dictionary} />
       </section>
@@ -121,7 +132,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 className="display">
               <Mixed text={t.results.title} />
             </h2>
-            <p className="lead">{t.results.body}</p>
+            <p className="lead">
+              <Keyed text={t.results.body} />
+            </p>
             <Link className="button button-light" href={`/${lang}/work/fleetoo`}>
               {t.results.link}
             </Link>
@@ -139,7 +152,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 className="display">
             <Mixed text={t.choice.title} />
           </h2>
-          <p>{t.choice.intro}</p>
+          <p>
+            <Keyed text={t.choice.intro} />
+          </p>
         </div>
         <Choice t={t.choice} choose={dictionary.scenes.choice} />
       </section>
@@ -150,7 +165,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 className="display">
               <Mixed text={t.start.title} />
             </h2>
-            <p>{t.start.intro}</p>
+            <p>
+              <Keyed text={t.start.intro} />
+            </p>
           </div>
           <ol data-reveal>
             {t.start.steps.map((step) => (

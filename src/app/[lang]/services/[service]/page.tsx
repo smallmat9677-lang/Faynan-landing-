@@ -5,6 +5,7 @@ import { Arrow } from "@/components/Arrow";
 import { Closing } from "@/components/Closing";
 import { DotScene } from "@/components/DotScene";
 import { Film } from "@/components/Film";
+import { Keyed, plain } from "@/components/Keyed";
 import { Mixed } from "@/components/Mixed";
 import { ServiceTiles } from "@/components/ServiceTiles";
 import { getDictionary, isLocale } from "@/content";
@@ -41,7 +42,7 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
     "@context": "https://schema.org",
     "@type": "Service",
     name: t.name,
-    description: t.lead,
+    description: plain(t.lead),
     url: `${site.url}${serviceHref(lang, service)}`,
     areaServed: { "@type": "Country", name: "Saudi Arabia" },
     provider: { "@type": "ProfessionalService", name: "Faynan", url: site.url },
@@ -57,7 +58,9 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
             <h1 className="display">
               <Mixed text={t.title} />
             </h1>
-            <p className="lead">{t.lead}</p>
+            <p className="lead">
+              <Keyed text={t.lead} />
+            </p>
             <div className="actions">
               <Link className="button" href={`/${lang}/contact`}>
                 {dictionary.nav.cta}
@@ -73,24 +76,28 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
             <h2 className="display">
               <Mixed text={scene.title} />
             </h2>
-            <p>{scene.body}</p>
+            <p>
+              <Keyed text={scene.body} />
+            </p>
           </div>
           <DotScene scene={service} colors={SERVICE_DOTS[service]} choose={scene.choose} states={scene.states} />
         </div>
       </section>
 
-      <section className="signs wrap">
+      <section className={`signs wrap tint-${service}`}>
         <h2 className="heading" data-reveal>
           <Mixed text={labels.signsTitle} />
         </h2>
         <ul data-reveal>
           {t.signs.map((sign) => (
-            <li key={sign}>{sign}</li>
+            <li key={sign}>
+              <Keyed text={sign} />
+            </li>
           ))}
         </ul>
       </section>
 
-      <section className="deliverables">
+      <section className={`deliverables tint-${service}`}>
         <div className="wrap">
           <h2 className="display" data-reveal>
             <Mixed text={labels.deliverablesTitle} />
@@ -116,7 +123,9 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
 
       <section className="service-proof">
         <div className="wrap" data-reveal>
-          <h2>{labels.proofTitle}</h2>
+          <h2>
+            <Mixed text={labels.proofTitle} />
+          </h2>
           <div>
             {part === undefined ? (
               <figure>
@@ -135,7 +144,9 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
       </section>
 
       <section className="services wrap">
-        <h2 className="heading">{labels.otherTitle}</h2>
+        <h2 className="heading">
+          <Mixed text={labels.otherTitle} />
+        </h2>
         <ServiceTiles lang={lang} t={dictionary} except={service} />
       </section>
 
