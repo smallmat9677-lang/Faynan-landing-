@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Closing } from "@/components/Closing";
+import { DotScene } from "@/components/DotScene";
+import { Film } from "@/components/Film";
 import { Mixed } from "@/components/Mixed";
 import { getDictionary, isLocale } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -28,18 +30,35 @@ export default async function Ways({ params }: PageProps<"/[lang]/ways-to-work">
 
   return (
     <>
-      <section className="page-top wrap">
-        <h1 className="display">
-          <Mixed text={t.title} />
-        </h1>
-        <p className="lead">{t.intro}</p>
+      <section className="ways-top page-top world-ways">
+        <Film name="grass" labels={dictionary.nav} focus={78} eager />
+        <div className="wrap">
+          <h1 className="display">
+            <Mixed text={t.title} />
+          </h1>
+          <p className="lead">{t.intro}</p>
+        </div>
+      </section>
+
+      <section className="world-scene world-ways">
+        <div className="wrap">
+          <DotScene
+            scene="ways"
+            colors={["#4aa45a", "#6a3fc4"]}
+            choose={dictionary.scenes.ways.choose}
+            states={[t.build, t.activate].map(({ name, tagline }, i) => ({
+              name,
+              caption: tagline,
+              labels: dictionary.scenes.ways.labels[i],
+            }))}
+          />
+        </div>
       </section>
 
       <section className="models wrap">
         {[t.build, t.activate].map((model) => (
           <article key={model.name} data-reveal>
             <h2 className="display">{model.name}</h2>
-            <p className="lead">{model.tagline}</p>
             <ul>
               {model.points.map((point) => (
                 <li key={point}>{point}</li>

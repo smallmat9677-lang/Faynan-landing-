@@ -14,7 +14,12 @@ export type ContactState = {
 /** Emails a contact request to site.email through Resend. Needs RESEND_API_KEY and CONTACT_FROM. */
 export async function requestCall(_previous: ContactState, form: FormData): Promise<ContactState> {
   const values = Object.fromEntries(
-    FIELDS.map((field) => [field, String(form.get(field) ?? "").trim().slice(0, field === "message" ? 5000 : 200)]),
+    FIELDS.map((field) => [
+      field,
+      String(form.get(field) ?? "")
+        .trim()
+        .slice(0, field === "message" ? 5000 : 200),
+    ]),
   ) as Record<Field, string>;
 
   // People never see this field; automated senders fill it in.

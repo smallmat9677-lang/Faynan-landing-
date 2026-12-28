@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import fleetooLogo from "@/assets/brand/fleetoo-white.svg";
-import night from "@/assets/films/night.webp";
 import { Closing } from "@/components/Closing";
 import { Film } from "@/components/Film";
 import { Mixed } from "@/components/Mixed";
@@ -23,7 +22,7 @@ export default async function Fleetoo({ params }: PageProps<"/[lang]/work/fleeto
   return (
     <>
       <section className="results case-top">
-        <Film name="night" poster={night} labels={dictionary.nav} focus={68} eager />
+        <Film name="moonlight" labels={dictionary.nav} focus={76} eager />
         <div className="wrap">
           <div className="results-copy">
             <Image src={fleetooLogo} alt={t.title} height={40} loading="eager" unoptimized />

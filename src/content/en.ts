@@ -208,6 +208,102 @@ export const en = {
       ],
     },
   },
+  /** Moving pictures made of dots, see lib/scenes.ts. Labels stand under the picture, in the order of the states. */
+  scenes: {
+    brand: {
+      title: "Three versions of you, {or one}",
+      body: "When the website, the deck and LinkedIn each tell their own story, buyers have to guess which one is true. Switch between the two.",
+      choose: "Choose how the company presents itself",
+      states: [
+        {
+          name: "Before positioning",
+          caption: "Each channel describes a different company, so none of them is remembered.",
+          labels: ["Website", "Sales deck", "LinkedIn"],
+        },
+        {
+          name: "One brand system",
+          caption: "Every channel says the same thing, so each contact adds to the last one.",
+          labels: ["One story, everywhere"],
+        },
+      ],
+    },
+    infrastructure: {
+      title: "Same enquiries, {different ending}",
+      body: "The same people get in touch in both pictures. What changes is whether anyone follows up.",
+      choose: "Choose where enquiries land",
+      states: [
+        {
+          name: "Inboxes and spreadsheets",
+          caption: "Enquiries pile up where nobody owns them, and go cold one by one.",
+          labels: ["Inbox", "WhatsApp", "Spreadsheet"],
+        },
+        {
+          name: "One CRM",
+          caption: "Every enquiry has an owner, a stage and a next step, and you can see where each customer came from.",
+          labels: ["Visitor", "Enquiry", "Qualified", "Won"],
+        },
+      ],
+    },
+    demand: {
+      title: "Rented attention, {or standing that grows}",
+      body: "Twelve months of leads, drawn two ways. This illustrates the principle. It isn’t client data.",
+      choose: "Choose how demand is built",
+      states: [
+        {
+          name: "Ads only",
+          caption: "Leads arrive while the budget runs, and stop soon after it does.",
+          labels: ["Month 1", "Budget stops", "Month 12"],
+        },
+        {
+          name: "Standing first, then ads",
+          caption: "It starts slower. Then every article, post and event keeps working next to the new ones.",
+          labels: ["Month 1", "Month 12"],
+        },
+      ],
+    },
+    sales: {
+      title: "One person closing, {or a whole team}",
+      body: "Each square is a deal. Watch where they wait.",
+      choose: "Choose who closes",
+      states: [
+        {
+          name: "The founder in every deal",
+          caption: "Every conversation waits for the same calendar, however many buyers are interested.",
+          labels: ["Deals waiting", "Founder", "Signed"],
+        },
+        {
+          name: "A team with the right material",
+          caption: "The deck, playbook and case studies carry the story, so several deals move at once.",
+          labels: ["Deals", "Sales team", "Signed"],
+        },
+      ],
+    },
+    method: {
+      choose: "Choose a stage",
+      states: [
+        {
+          name: "Existence",
+          caption: "Be known. The market hears about you before it needs you.",
+          labels: ["Your market"],
+        },
+        {
+          name: "Consideration",
+          caption: "Be considered. When buyers make a shortlist, you are the obvious name on it.",
+          labels: ["Option", "You", "Option"],
+        },
+        {
+          name: "Demand",
+          caption: "Be chosen. Interest turns into customers, and each one adds to the next.",
+          labels: ["Your customers"],
+        },
+      ],
+    },
+    ways: {
+      choose: "Choose a way to work",
+      labels: [["Assets you own"], ["Every month", "Pipeline"]],
+    },
+    choice: "Choose an option to see what it gives you",
+  },
   offers: {
     title: "Four parts {of one commercial engine}",
     intro: "Each part works on its own. Built together, each one makes the next stronger.",

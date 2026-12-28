@@ -13,27 +13,28 @@ npm run dev
 
 Then open http://localhost:3000. The address without a language goes to `/en` or `/ar`, following the browser.
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Local site that updates as you edit |
-| `npm run build` then `npm start` | The production site, locally |
-| `npm run preview` | The site in Cloudflare's own runtime, locally |
-| `npm run lint`, `npm run typecheck` | Code checks |
+| Command                             | What it does                                  |
+| ----------------------------------- | --------------------------------------------- |
+| `npm run dev`                       | Local site that updates as you edit           |
+| `npm run build` then `npm start`    | The production site, locally                  |
+| `npm run preview`                   | The site in Cloudflare's own runtime, locally |
+| `npm run lint`, `npm run typecheck` | Code checks                                   |
 
 ## Change things
 
-| To change | Edit |
-| --- | --- |
-| English copy | `src/content/en.ts` |
-| Arabic copy | `src/content/ar.ts` |
-| Contact email, social links | `src/content/site.ts` |
-| Colours, type, layout | `src/app/globals.css` |
-| Animations and page changes | `src/app/motion.css` |
-| Background films | `public/films`, with a still of each in `src/assets/films` (see below) |
-| Fonts | `src/app/fonts.css` |
-| Client logos | `src/assets/clients`, listed in `src/components/Clients.tsx` |
+| To change                   | Edit                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| English copy                | `src/content/en.ts`                                                                                           |
+| Arabic copy                 | `src/content/ar.ts`                                                                                           |
+| Contact email, social links | `src/content/site.ts`                                                                                         |
+| Colours, type, layout       | `src/app/globals.css`                                                                                         |
+| Animations and page changes | `src/app/motion.css`                                                                                          |
+| Dot drawings                | `src/lib/scenes.ts` (shapes), `src/components/DotScene.tsx` (movement), words under `scenes` in `src/content` |
+| Background films            | `public/films`, with a still of each in `src/assets/films` (see below)                                        |
+| Fonts                       | `src/app/fonts.css`                                                                                           |
+| Client logos                | `src/assets/clients`, listed in `src/components/Clients.tsx`                                                  |
 
-Each film has four files, `name-1080` and `name-720` as `.webm` and `.mp4`, without sound and cut so the last frame meets the first. Browsers keep films for a year, so give a changed film a new name.
+Each film has two files, `name.webm` and `name.mp4` (720p, soft enough not to need more), without sound and cut so the last frame meets the first. Browsers keep films for a year, so give a changed film a new name.
 
 In a headline, words inside `{braces}` are set in the serif (in Arabic, in the lighter weight).
 

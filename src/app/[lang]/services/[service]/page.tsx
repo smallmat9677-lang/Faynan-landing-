@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Arrow";
-import { Artefact } from "@/components/Artefact";
 import { Closing } from "@/components/Closing";
+import { DotScene } from "@/components/DotScene";
+import { Film } from "@/components/Film";
 import { Mixed } from "@/components/Mixed";
 import { ServiceTiles } from "@/components/ServiceTiles";
 import { getDictionary, isLocale } from "@/content";
 import { site } from "@/content/site";
+import { SERVICE_DOTS, SERVICE_FILM } from "@/lib/films";
 import { pageMetadata } from "@/lib/metadata";
 import { isService, SERVICES, serviceHref, type ServiceKey } from "@/lib/services";
 
@@ -33,6 +35,7 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
   const labels = dictionary.offers;
   const t = labels.items[service];
   const part = FLEETOO_PART[service];
+  const scene = dictionary.scenes[service];
 
   const data = {
     "@context": "https://schema.org",
@@ -46,7 +49,8 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
 
   return (
     <>
-      <section className={`service-top tint-${service}`}>
+      <section className={`service-top world-${service}`}>
+        <Film name={SERVICE_FILM[service]} labels={dictionary.nav} focus={78} eager />
         <div className="wrap">
           <div>
             <p className="service-name">{t.name}</p>
@@ -60,7 +64,18 @@ export default async function Service({ params }: PageProps<"/[lang]/services/[s
               </Link>
             </div>
           </div>
-          <Artefact kind={service} lang={lang} />
+        </div>
+      </section>
+
+      <section className={`world-scene world-${service}`}>
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <h2 className="display">
+              <Mixed text={scene.title} />
+            </h2>
+            <p>{scene.body}</p>
+          </div>
+          <DotScene scene={service} colors={SERVICE_DOTS[service]} choose={scene.choose} states={scene.states} />
         </div>
       </section>
 

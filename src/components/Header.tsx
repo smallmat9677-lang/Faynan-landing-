@@ -10,7 +10,7 @@ import type { Dictionary, Locale } from "@/content";
 import { SERVICES, serviceHref } from "@/lib/services";
 
 /** Pages whose first screen is dark, so the header starts in white. */
-const DARK_TOP = ["/work/fleetoo"];
+const DARK_TOP = ["/work/fleetoo", "/about", "/services/brand"];
 
 type Props = {
   lang: Locale;

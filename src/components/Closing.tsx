@@ -1,5 +1,4 @@
 import Link from "next/link";
-import valley from "@/assets/films/valley.webp";
 import type { Dictionary, Locale } from "@/content";
 import { Arrow } from "./Arrow";
 import { Film } from "./Film";
@@ -9,7 +8,7 @@ import { Mixed } from "./Mixed";
 export function Closing({ lang, t, check = true }: { lang: Locale; t: Dictionary; check?: boolean }) {
   return (
     <section className="closing">
-      <Film name="valley" poster={valley} labels={t.nav} focus={40} />
+      <Film name="meadow" labels={t.nav} focus={70} />
       <div className="wrap" data-reveal>
         <h2 className="display">
           <Mixed text={t.closing.title} />

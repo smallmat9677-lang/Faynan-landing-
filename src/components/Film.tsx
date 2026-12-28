@@ -1,14 +1,12 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { FILMS, type FilmName } from "@/lib/films";
 import { togglePaused, usePaused, usePrefersStill } from "@/lib/motion";
 
 type Props = {
-  /** File name in public/films, without size and extension. */
-  name: string;
-  /** The film's first frame. It is all that shows until the film is ready, and for visitors who prefer less motion. */
-  poster: StaticImageData;
+  name: FilmName;
   labels: { pauseMotion: string; playMotion: string };
   eager?: boolean;
   /** Horizontal point of the picture to keep in view on narrow screens, in percent. */
@@ -16,13 +14,14 @@ type Props = {
 };
 
 /**
- * A silent looping film behind a section. Its first and last frames are the same
- * picture, so the loop has no visible seam. Mirrors itself in right-to-left layouts.
+ * A silent looping film behind a section: colour and light out of focus, never a real
+ * place. Its first frame is all that shows until the film is ready, and for visitors who
+ * prefer less motion. The picture mirrors itself in right-to-left layouts.
  *
  * The film is fetched whole and played from memory: Cloudflare's static hosting does
  * not answer byte-range requests, which Safari needs in order to stream a video.
  */
-export function Film({ name, poster, labels, eager, focus = 50 }: Props) {
+export function Film({ name, labels, eager, focus = 50 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const paused = usePaused();
@@ -40,10 +39,9 @@ export function Film({ name, poster, labels, eager, focus = 50 }: Props) {
     let url = "";
 
     const load = async () => {
-      const size = window.innerWidth * Math.min(window.devicePixelRatio, 2) > 1300 ? 1080 : 720;
       const webm = document.createElement("video").canPlayType('video/webm; codecs="vp9"') === "probably";
       try {
-        const response = await fetch(`/films/${name}-${size}.${webm ? "webm" : "mp4"}`, { signal: cancel.signal });
+        const response = await fetch(`/films/${name}.${webm ? "webm" : "mp4"}`, { signal: cancel.signal });
         if (!response.ok) return;
         url = URL.createObjectURL(await response.blob());
         if (cancel.signal.aborted) URL.revokeObjectURL(url);
@@ -89,7 +87,7 @@ export function Film({ name, poster, labels, eager, focus = 50 }: Props) {
     <>
       <div ref={host} className="film" aria-hidden="true" style={{ "--focus": `${focus}%` } as React.CSSProperties}>
         <Image
-          src={poster}
+          src={FILMS[name]}
           alt=""
           fill
           sizes="100vw"

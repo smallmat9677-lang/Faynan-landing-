@@ -55,7 +55,6 @@
   }
   :is(
       .tiles,
-      .choice ul,
       .principles ul,
       .deliverables ul,
       .levels ol,
@@ -67,7 +66,6 @@
   }
   :is(
       .tiles,
-      .choice ul,
       .principles ul,
       .deliverables ul,
       .levels ol,
@@ -77,7 +75,7 @@
     > :nth-child(3) {
     transition-delay: 0.16s;
   }
-  :is(.tiles, .choice ul) > :nth-child(4) {
+  .tiles > :nth-child(4) {
     transition-delay: 0.24s;
   }
 

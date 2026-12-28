@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import hero from "@/assets/films/hero.webp";
-import night from "@/assets/films/night.webp";
 import { Arrow } from "@/components/Arrow";
+import { Choice } from "@/components/Choice";
 import { Clients } from "@/components/Clients";
 import { Closing } from "@/components/Closing";
 import { Engine } from "@/components/Engine";
 import { Film } from "@/components/Film";
+import { Halftone } from "@/components/Halftone";
 import { Mixed } from "@/components/Mixed";
 import { ServiceTiles } from "@/components/ServiceTiles";
 import { Stats } from "@/components/Stats";
@@ -29,7 +29,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <section className="hero">
-        <Film name="hero" poster={hero} labels={dictionary.nav} focus={78} eager />
+        <Film name="bloom" labels={dictionary.nav} focus={78} eager />
         <div className="wrap hero-copy">
           <h1 className="display">
             <Mixed text={t.hero.title} />
@@ -88,6 +88,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="engine">
+        <Halftone id="engine-edge" />
         <div className="wrap">
           <div className="section-head" data-reveal>
             <h2 className="display">
@@ -113,7 +114,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </section>
 
       <section className="results">
-        <Film name="night" poster={night} labels={dictionary.nav} focus={68} />
+        <Film name="moonlight" labels={dictionary.nav} focus={76} />
+        <Halftone id="results-edge" shape="pixel" />
         <div className="wrap">
           <div className="results-copy" data-reveal>
             <h2 className="display">
@@ -139,28 +141,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </h2>
           <p>{t.choice.intro}</p>
         </div>
-        <ul>
-          {t.choice.options.map((option) => (
-            <li key={option.name} data-reveal>
-              <h3>{option.name}</h3>
-              <dl>
-                <dt>{t.choice.gives}</dt>
-                <dd>{option.gives}</dd>
-                <dt>{t.choice.missing}</dt>
-                <dd>{option.missing}</dd>
-              </dl>
-            </li>
-          ))}
-          <li className="choice-ours" data-reveal>
-            <h3>{t.choice.ours.name}</h3>
-            <dl>
-              <dt>{t.choice.gives}</dt>
-              <dd>{t.choice.ours.gives}</dd>
-              <dt>{t.choice.ours.missingLabel}</dt>
-              <dd>{t.choice.ours.missing}</dd>
-            </dl>
-          </li>
-        </ul>
+        <Choice t={t.choice} choose={dictionary.scenes.choice} />
       </section>
 
       <section className="start">

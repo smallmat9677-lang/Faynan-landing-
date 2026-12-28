@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import dunes from "@/assets/films/dunes.webp";
 import { Closing } from "@/components/Closing";
+import { DotScene } from "@/components/DotScene";
 import { Film } from "@/components/Film";
 import { Mixed } from "@/components/Mixed";
 import { getDictionary, isLocale } from "@/content";
@@ -19,8 +19,8 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
 
   return (
     <>
-      <section className="method-top">
-        <Film name="dunes" poster={dunes} labels={dictionary.nav} focus={52} eager />
+      <section className="method-top world-method">
+        <Film name="silk" labels={dictionary.nav} focus={60} eager />
         <div className="wrap">
           <h1 className="display">
             <Mixed text={t.title} />
@@ -29,16 +29,23 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
         </div>
       </section>
 
-      <section className="stages wrap">
-        <div className="section-head" data-reveal>
-          <h2 className="display">
-            <Mixed text={t.pageTitle} />
-          </h2>
-          <div>
-            <p>{t.pageIntro}</p>
-            <p>{t.pageNote}</p>
+      <section className="world-scene world-method">
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <h2 className="display">
+              <Mixed text={t.pageTitle} />
+            </h2>
+            <div>
+              <p>{t.pageIntro}</p>
+              <p>{t.pageNote}</p>
+            </div>
           </div>
+          <DotScene scene="method" colors={["#ffffff", "#e2431f"]} {...dictionary.scenes.method} />
         </div>
+      </section>
+
+      <section className="stages wrap">
+        <h2 className="hidden-text">{dictionary.scenes.method.choose}</h2>
         <ol>
           {t.stages.map((stage) => (
             <li key={stage.latin} data-reveal>

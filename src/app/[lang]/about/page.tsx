@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import ripples from "@/assets/films/ripples.webp";
 import { Clients } from "@/components/Clients";
 import { Closing } from "@/components/Closing";
+import { Film } from "@/components/Film";
 import { Mixed } from "@/components/Mixed";
 import { getDictionary, isLocale } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -21,9 +20,7 @@ export default async function About({ params }: PageProps<"/[lang]/about">) {
   return (
     <>
       <section className="about-top page-top">
-        <div className="film" aria-hidden="true">
-          <Image src={ripples} alt="" fill sizes="100vw" placeholder="blur" loading="eager" fetchPriority="high" />
-        </div>
+        <Film name="plum" labels={dictionary.nav} focus={74} eager />
         <div className="wrap">
           <h1 className="display">
             <Mixed text={t.title} />

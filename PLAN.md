@@ -10,28 +10,31 @@ A founder or executive of a proven Saudi B2B company recognises their problem, s
 
 Every page exists in English (`/en`) and Arabic (`/ar`).
 
-| Page | Address | The buyer's question |
-| --- | --- | --- |
-| Home | `/` | Is this for me, and does it work? |
-| Services | `/services` | What do you do? |
-| Brand & Positioning | `/services/brand` | Why do buyers compare us on price? |
-| Commercial Infrastructure | `/services/infrastructure` | Why don't visitors become customers? |
-| Demand & Standing | `/services/demand` | How do we stay in the market's mind? |
-| Sales & Investor Readiness | `/services/sales` | Why do deals need the founder? |
-| Ways to work | `/ways-to-work` | How does it run, what does it include, how do we start? |
-| Method | `/method` | How do you think? |
-| Fleetoo case | `/work/fleetoo` | Can you prove it? |
-| About | `/about` | Who are you, and are we a fit? |
-| Engine check | `/engine-check` | Where are we leaking? Nine questions, a result, and a way into the contact form |
-| Contact | `/contact` | How do I start, and what happens next? |
-| Privacy | `/privacy` | What do you do with my details? |
+| Page                       | Address                    | The buyer's question                                                            |
+| -------------------------- | -------------------------- | ------------------------------------------------------------------------------- |
+| Home                       | `/`                        | Is this for me, and does it work?                                               |
+| Services                   | `/services`                | What do you do?                                                                 |
+| Brand & Positioning        | `/services/brand`          | Why do buyers compare us on price?                                              |
+| Commercial Infrastructure  | `/services/infrastructure` | Why don't visitors become customers?                                            |
+| Demand & Standing          | `/services/demand`         | How do we stay in the market's mind?                                            |
+| Sales & Investor Readiness | `/services/sales`          | Why do deals need the founder?                                                  |
+| Ways to work               | `/ways-to-work`            | How does it run, what does it include, how do we start?                         |
+| Method                     | `/method`                  | How do you think?                                                               |
+| Fleetoo case               | `/work/fleetoo`            | Can you prove it?                                                               |
+| About                      | `/about`                   | Who are you, and are we a fit?                                                  |
+| Engine check               | `/engine-check`            | Where are we leaking? Nine questions, a result, and a way into the contact form |
+| Contact                    | `/contact`                 | How do I start, and what happens next?                                          |
+| Privacy                    | `/privacy`                 | What do you do with my details?                                                 |
 
 The home page follows the same order: the promise with proof beside it, the problems in the buyer's own words, why order matters, the four services, Fleetoo, the alternatives, how it starts, the invitation.
 
 ## Design
 
-- One idea runs through the site: one flower is a campaign, a valley takes a system. The home page opens on a single tulip and every page closes on a valley of them.
-- Calm films behind the opening, the case study, the method and the closing. Everything between is quiet, solid ground, so the words do the work.
+- One idea runs through the site: one flower is a campaign, a valley takes a system. The home page opens on a single tulip and every page closes on a field of them.
+- The pictures follow the company profile: flowers out of focus until they melt into airbrushed colour, pastel skies, dunes lit in several colours, fine film grain. They should feel like a dream, never like a photograph.
+- Every page has its own colour world: cobalt for Brand, periwinkle for Infrastructure, lilac for Demand, poppy orange for Sales, sunset dunes for the method, spring green for Ways to work, plum for About.
+- Dots carry the argument. Each service, the method, ways to work and the usual options have a drawing made of dots that changes when the visitor picks an option. They illustrate the idea and are not client data.
+- Sections meet through halftone dots or pixels, as in the profile.
 - One phrase per headline is set in the serif. Arabic mixes two weights of Alexandria instead.
 - Each service has its own colour from the brand palette and a drawing of what it leaves behind.
 - The engine drawing on the home page lets the visitor compare "campaigns first" with "foundation first"; the dots that become customers build the logo's tulip.
@@ -39,10 +42,11 @@ The home page follows the same order: the promise with proof beside it, the prob
 
 ## Motion
 
-- **Films** (`src/components/Film.tsx`): made with Higgsfield, eight seconds each, looping without a cut. The still shows first and the film fades in when it is ready. Films load only near the screen and stop when off it, small screens get the smaller file, and one pause button stops them all.
+- **Films** (`src/components/Film.tsx`, listed in `src/lib/films.ts`): ten, made with Higgsfield, softened afterwards, looping without a cut. The still shows first and the film fades in when it is ready. Films load only near the screen and stop when off it, and one pause button stops them all.
+- **Dot drawings** (`src/components/DotScene.tsx`, shapes in `src/lib/scenes.ts`): each moves to the next state by itself until the visitor chooses, runs only while on screen, and has a pause button.
 - **Sections** (`src/app/motion.css`, run by `src/components/Motion.tsx`): the first headline comes into focus, sections rise once, figures count up.
 - **Between pages**: a cross-fade with React's `<ViewTransition>`.
-- **Care**: with reduced motion on, films stay still and nothing moves. Without JavaScript the pages are complete.
+- **Care**: with reduced motion on, films stay still and drawings show their finished picture. Without JavaScript the pages are complete.
 
 ## Hosting
 
