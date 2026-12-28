@@ -1,45 +1,58 @@
 # Site plan
 
-Source: the Faynan company profile (English, portrait, December 2026) and the logo.
+Source: the Faynan company profile (English, portrait, December 2026) and the logo. The profile supplies the facts; the site is written for a buyer, not as a copy of the profile.
 
 ## Goal
 
-A founder or executive of a proven Saudi B2B company understands what Faynan builds, sees proof, and asks for an introductory call.
+A founder or executive of a proven Saudi B2B company recognises their problem, sees that Faynan has solved it before, and asks for an introductory call.
 
-## Pages
+## Site map
 
 Every page exists in English (`/en`) and Arabic (`/ar`).
 
-| Page | Address | From the profile |
+| Page | Address | The buyer's question |
 | --- | --- | --- |
-| Home | `/` | Positioning, clients, slogan, four pillars, Build & Activate, method, Fleetoo results, why Faynan |
-| What we do | `/services` | Eight Build projects, three Activate retainers |
-| Method | `/method` | The Makānah Method™: Wujūd, I'tibār, Talab |
-| Fleetoo case | `/work/fleetoo` | Situation, what was built, results, quote, why it worked |
-| Contact | `/contact` | Call request form and the five starting stages |
+| Home | `/` | Is this for me, and does it work? |
+| Services | `/services` | What do you do? |
+| Brand & Positioning | `/services/brand` | Why do buyers compare us on price? |
+| Commercial Infrastructure | `/services/infrastructure` | Why don't visitors become customers? |
+| Demand & Standing | `/services/demand` | How do we stay in the market's mind? |
+| Sales & Investor Readiness | `/services/sales` | Why do deals need the founder? |
+| Ways to work | `/ways-to-work` | How does it run, what does it include, how do we start? |
+| Method | `/method` | How do you think? |
+| Fleetoo case | `/work/fleetoo` | Can you prove it? |
+| About | `/about` | Who are you, and are we a fit? |
+| Engine check | `/engine-check` | Where are we leaking? Nine questions, a result, and a way into the contact form |
+| Contact | `/contact` | How do I start, and what happens next? |
+| Privacy | `/privacy` | What do you do with my details? |
+
+The home page follows the same order: the promise with proof beside it, the problems in the buyer's own words, why order matters, the four services, Fleetoo, the alternatives, how it starts, the invitation.
 
 ## Design
 
-- The profile's own artwork: dunes and flowers, one colour world per section.
-- Sans and serif mixed inside headlines, as in the profile. Arabic mixes two weights of Alexandria instead.
-- The slogan is acted out once, on the home page: scattered dots gather into the logo's tulip as you scroll, and the noise fades.
-- Arabic mirrors the whole layout, artwork included, so the dunes still rise in the reading direction.
-
-## Open points
-
-1. **Slogan.** The profile has two English versions. The site uses page 1, "We build compounding effect, not noise that fades". Page 20 says "We build impact that grows, not noise that fades".
-2. **Arabic copy.** The profile is in English only, so the Arabic was written for this site and needs review, including the Arabic wording of Ahmed Adlan's quote.
-3. **Serif font.** The profile uses Loretta Display, which needs a web licence. Playfair stands in for it.
-4. **Contact form delivery.** Needs a Resend key and the domain verified there.
-5. **Domain and hosting.** Not set up yet.
+- One idea runs through the site: one flower is a campaign, a valley takes a system. The home page opens on a single tulip and every page closes on a valley of them.
+- Calm films behind the opening, the case study, the method and the closing. Everything between is quiet, solid ground, so the words do the work.
+- One phrase per headline is set in the serif. Arabic mixes two weights of Alexandria instead.
+- Each service has its own colour from the brand palette and a drawing of what it leaves behind.
+- The engine drawing on the home page lets the visitor compare "campaigns first" with "foundation first"; the dots that become customers build the logo's tulip.
+- Arabic mirrors the whole layout, films included.
 
 ## Motion
 
-- **Living artwork** (`src/components/living`): a small WebGL layer bends the profile artwork itself, guided by masks in `src/assets/masks` (red sways, green is sand, blue flows). The hero flower sways, sand blows off the dunes and orange dots from the logo drift past. The same layer moves the Fleetoo flower, the method dunes, the retainer art and the closing flower. The still picture is always underneath.
-- **Sections** (`src/app/motion.css`, run by `src/components/Motion.tsx`): each section has its own movement, such as headlines coming into focus word by word, "Activate" arriving with streaks, figures counting up and the Irtiqā' staircase opening step by step.
+- **Films** (`src/components/Film.tsx`): made with Higgsfield, eight seconds each, looping without a cut. The still shows first and the film fades in when it is ready. Films load only near the screen and stop when off it, small screens get the smaller file, and one pause button stops them all.
+- **Sections** (`src/app/motion.css`, run by `src/components/Motion.tsx`): the first headline comes into focus, sections rise once, figures count up.
 - **Between pages**: a cross-fade with React's `<ViewTransition>`.
-- **Care**: a pause button in the hero stops all moving artwork, nothing moves when the visitor's device asks for reduced motion, artwork off screen is not drawn, and slow devices draw it at a lower resolution. Without JavaScript the pages are complete.
+- **Care**: with reduced motion on, films stay still and nothing moves. Without JavaScript the pages are complete.
 
 ## Hosting
 
 Cloudflare Workers through OpenNext, chosen by Monzir. All pages are built ahead of time and served from Cloudflare's network; no database or paid storage is needed. Language redirects live in `next.config.ts` instead of `proxy.ts`, because OpenNext's support for `proxy.ts` is still experimental. Steps are in the README.
+
+## Open points
+
+1. **Contact form delivery.** Needs a Resend key and the domain verified there. Until then the form offers to open the same message as an email.
+2. **Arabic copy.** The profile is in English only, so the Arabic was written for this site and needs review, including the Arabic wording of Ahmed Adlan's quote.
+3. **New wording to confirm.** The buyer problems, the comparison with other options, the questions and answers, "a good fit if" and the engine check were written for the site from what the profile says.
+4. **Privacy page.** Describes what the site does today; have it checked against Saudi data protection law (PDPL).
+5. **Slogan.** The profile has two English versions. The site uses page 1, "We build compounding effect, not noise that fades".
+6. **Serif font.** The profile uses Loretta Display, which needs a web licence. Playfair stands in for it.

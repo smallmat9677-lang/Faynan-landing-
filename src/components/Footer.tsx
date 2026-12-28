@@ -1,49 +1,73 @@
 import Image from "next/image";
 import Link from "next/link";
-import logoInk from "@/assets/brand/faynan-ink.svg";
+import logoWhite from "@/assets/brand/faynan-white.svg";
 import type { Dictionary, Locale } from "@/content";
 import { site } from "@/content/site";
+import { SERVICES, serviceHref } from "@/lib/services";
 
 export function Footer({ lang, t }: { lang: Locale; t: Dictionary }) {
+  const company = [
+    { href: `/${lang}/ways-to-work`, label: t.nav.ways },
+    { href: `/${lang}/method`, label: t.nav.method },
+    { href: `/${lang}/work/fleetoo`, label: t.nav.work },
+    { href: `/${lang}/about`, label: t.nav.about },
+    { href: `/${lang}/engine-check`, label: t.nav.check },
+  ];
   return (
     <footer className="footer">
       <div className="wrap footer-row">
-        <Image src={logoInk} alt="Faynan فينان" height={92} unoptimized />
-        <p>
-          {t.footer.descriptor}
-          <br />
-          {t.footer.place}
-          <br />
-          <a href={`mailto:${site.email}`} dir="ltr">
-            {site.email}
-          </a>
-        </p>
-        <ul>
-          <li>
-            <Link href={`/${lang}/services`}>{t.nav.services}</Link>
-          </li>
-          <li>
-            <Link href={`/${lang}/method`}>{t.nav.method}</Link>
-          </li>
-          <li>
-            <Link href={`/${lang}/work/fleetoo`}>{t.nav.work}</Link>
-          </li>
-          <li>
-            <Link href={`/${lang}/contact`}>{t.nav.contact}</Link>
-          </li>
-        </ul>
-        {site.social.length > 0 && (
+        <div className="footer-brand">
+          <Image src={logoWhite} alt="Faynan فينان" height={76} unoptimized />
+          <p>
+            {t.footer.descriptor}
+            <br />
+            {t.footer.place}
+          </p>
+        </div>
+        <nav aria-label={t.footer.services}>
+          <h2>{t.footer.services}</h2>
           <ul>
+            {SERVICES.map((key) => (
+              <li key={key}>
+                <Link href={serviceHref(lang, key)}>{t.offers.items[key].name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label={t.footer.company}>
+          <h2>{t.footer.company}</h2>
+          <ul>
+            {company.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <h2>{t.footer.contact}</h2>
+          <ul>
+            <li>
+              <a href={`mailto:${site.email}`} dir="ltr">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <Link href={`/${lang}/contact`}>{t.nav.cta}</Link>
+            </li>
             {site.social.map((profile) => (
               <li key={profile.href}>
                 <a href={profile.href}>{profile.label}</a>
               </li>
             ))}
           </ul>
-        )}
+        </div>
       </div>
       <p className="wrap footer-legal">
-        © {new Date().getFullYear()} {lang === "ar" ? "فينان" : "Faynan"}. {t.footer.rights}
+        <span>
+          © {new Date().getFullYear()} {lang === "ar" ? "فينان" : "Faynan"}. {t.footer.rights}
+        </span>
+        <Link href={`/${lang}/privacy`}>{t.nav.privacy}</Link>
       </p>
     </footer>
   );

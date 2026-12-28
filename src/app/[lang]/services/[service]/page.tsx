@@ -1,0 +1,136 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Arrow } from "@/components/Arrow";
+import { Artefact } from "@/components/Artefact";
+import { Closing } from "@/components/Closing";
+import { Mixed } from "@/components/Mixed";
+import { ServiceTiles } from "@/components/ServiceTiles";
+import { getDictionary, isLocale } from "@/content";
+import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+import { isService, SERVICES, serviceHref, type ServiceKey } from "@/lib/services";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => SERVICES.map((service) => ({ service }));
+
+/** Which part of the Fleetoo engine belongs to which service. Branding is told by the client's own quote. */
+const FLEETOO_PART: Partial<Record<ServiceKey, number>> = {
+  infrastructure: 0,
+  demand: 1,
+  sales: 2,
+};
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/services/[service]">): Promise<Metadata> {
+  const { lang, service } = await params;
+  return isService(service) ? pageMetadata(lang, `/services/${service}`, service) : {};
+}
+
+export default async function Service({ params }: PageProps<"/[lang]/services/[service]">) {
+  const { lang, service } = await params;
+  if (!isLocale(lang) || !isService(service)) notFound();
+  const dictionary = getDictionary(lang);
+  const labels = dictionary.offers;
+  const t = labels.items[service];
+  const part = FLEETOO_PART[service];
+
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: t.name,
+    description: t.lead,
+    url: `${site.url}${serviceHref(lang, service)}`,
+    areaServed: { "@type": "Country", name: "Saudi Arabia" },
+    provider: { "@type": "ProfessionalService", name: "Faynan", url: site.url },
+  };
+
+  return (
+    <>
+      <section className={`service-top tint-${service}`}>
+        <div className="wrap">
+          <div>
+            <p className="service-name">{t.name}</p>
+            <h1 className="display">
+              <Mixed text={t.title} />
+            </h1>
+            <p className="lead">{t.lead}</p>
+            <div className="actions">
+              <Link className="button" href={`/${lang}/contact`}>
+                {dictionary.nav.cta}
+              </Link>
+            </div>
+          </div>
+          <Artefact kind={service} lang={lang} />
+        </div>
+      </section>
+
+      <section className="signs wrap">
+        <h2 className="heading" data-reveal>
+          <Mixed text={labels.signsTitle} />
+        </h2>
+        <ul data-reveal>
+          {t.signs.map((sign) => (
+            <li key={sign}>{sign}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="deliverables">
+        <div className="wrap">
+          <h2 className="display" data-reveal>
+            <Mixed text={labels.deliverablesTitle} />
+          </h2>
+          <ul>
+            {t.deliverables.map((item) => (
+              <li key={item.name} data-reveal>
+                <h3 className="heading">{item.name}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="deliverables-how">
+            <strong>{labels.howTitle}</strong>
+            <span>{t.how}</span>
+            <Link className="text-link" href={`/${lang}/ways-to-work`}>
+              {dictionary.nav.ways}
+              <Arrow />
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="service-proof">
+        <div className="wrap" data-reveal>
+          <h2>{labels.proofTitle}</h2>
+          <div>
+            {part === undefined ? (
+              <figure>
+                <blockquote className="heading">{dictionary.fleetoo.quote}</blockquote>
+                <figcaption>{dictionary.fleetoo.quoteBy}</figcaption>
+              </figure>
+            ) : (
+              <p className="heading">{dictionary.fleetoo.built[part].body}</p>
+            )}
+            <Link className="text-link" href={`/${lang}/work/fleetoo`}>
+              {dictionary.home.results.link}
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="services wrap">
+        <h2 className="heading">{labels.otherTitle}</h2>
+        <ServiceTiles lang={lang} t={dictionary} except={service} />
+      </section>
+
+      <Closing lang={lang} t={dictionary} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+        }}
+      />
+    </>
+  );
+}

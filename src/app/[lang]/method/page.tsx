@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import night from "@/assets/img/method-night.webp";
+import dunes from "@/assets/films/dunes.webp";
 import { Closing } from "@/components/Closing";
-import { Dunes } from "@/components/Dunes";
+import { Film } from "@/components/Film";
 import { Mixed } from "@/components/Mixed";
-import { Scene } from "@/components/Scene";
 import { getDictionary, isLocale } from "@/content";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -20,57 +19,46 @@ export default async function Method({ params }: PageProps<"/[lang]/method">) {
 
   return (
     <>
-      <section className="method-teaser page-top">
-        <div className="wrap split">
+      <section className="method-top">
+        <Film name="dunes" poster={dunes} labels={dictionary.nav} focus={52} eager />
+        <div className="wrap">
           <h1 className="display">
             <Mixed text={t.title} />
           </h1>
-          <div className="prose">
-            <p>{t.intro}</p>
-            <p>{t.pageIntro}</p>
-          </div>
+          <p className="lead">{t.intro}</p>
         </div>
-        <Dunes stages={t.stages} />
       </section>
 
-      <section className="stages">
-        <Scene src={night} />
-        <div className="wrap">
-          <div className="split">
-            <h2 className="display" data-reveal>
-              <Mixed text={t.pageTitle} />
-            </h2>
-            <p className="prose">{t.pageNote}</p>
+      <section className="stages wrap">
+        <div className="section-head" data-reveal>
+          <h2 className="display">
+            <Mixed text={t.pageTitle} />
+          </h2>
+          <div>
+            <p>{t.pageIntro}</p>
+            <p>{t.pageNote}</p>
           </div>
-          <ol>
-            {t.stages.map((stage) => (
-              <li key={stage.latin} data-reveal>
-                <h3 className="heading">
-                  {lang === "ar" ? (
-                    stage.arabic
-                  ) : (
-                    <>
-                      {stage.latin}{" "}
-                      <span lang="ar" className="arabic">
-                        {stage.arabic}
-                      </span>
-                    </>
-                  )}
-                  <small>{stage.name}</small>
-                </h3>
-                <div>
-                  <p className="heading serif">{stage.promise}</p>
-                  <p>{stage.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
+        <ol>
+          {t.stages.map((stage) => (
+            <li key={stage.latin} data-reveal>
+              <p className="stages-arabic" lang="ar">
+                {stage.arabic}
+              </p>
+              <h3 className="heading">
+                {lang === "en" && <span>{stage.latin}. </span>}
+                {stage.name}
+              </h3>
+              <p className="lead serif">{stage.promise}</p>
+              <p>{stage.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="principle">
-        <div className="wrap">
-          <h2 className="display" data-reveal>
+        <div className="wrap" data-reveal>
+          <h2 className="display">
             <Mixed text={t.principle} />
           </h2>
           <p className="lead">{t.principleBody}</p>

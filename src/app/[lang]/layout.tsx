@@ -6,11 +6,12 @@ import { Motion } from "@/components/Motion";
 import { getDictionary, isLocale, LOCALES } from "@/content";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
+import { SERVICES } from "@/lib/services";
 import "../fonts.css";
 import "../globals.css";
 import "../motion.css";
 
-export const viewport: Viewport = { themeColor: "#d6e4f8" };
+export const viewport: Viewport = { themeColor: "#d9dfe8" };
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -21,7 +22,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     ...pageMetadata(lang, ""),
     metadataBase: new URL(site.url),
-    title: { default: "Faynan", template: lang === "ar" ? "%s | فينان" : "%s | Faynan" },
+    title: {
+      default: "Faynan",
+      template: lang === "ar" ? "%s | فينان" : "%s | Faynan",
+    },
   };
 }
 
@@ -38,7 +42,11 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
     url: `${site.url}/${lang}`,
     description: t.meta.description,
     image: `${site.url}/og.jpg`,
-    address: { "@type": "PostalAddress", addressLocality: "Riyadh", addressCountry: "SA" },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Riyadh",
+      addressCountry: "SA",
+    },
     email: site.email,
   };
 
@@ -48,13 +56,23 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <a className="skip" href="#main">
           {t.nav.skip}
         </a>
-        <Header lang={lang} nav={t.nav} />
+        <Header
+          lang={lang}
+          nav={t.nav}
+          services={SERVICES.map((key) => ({
+            key,
+            name: t.offers.items[key].name,
+            short: t.offers.items[key].short,
+          }))}
+        />
         <main id="main">{children}</main>
         <Footer lang={lang} t={t} />
         <Motion />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organization).replace(/</g, "\\u003c"),
+          }}
         />
       </body>
     </html>

@@ -1,13 +1,30 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import type { Dictionary } from "@/content";
+import { site } from "@/content/site";
+import { CHECK_KEY } from "@/lib/check";
 import { requestCall, type ContactState } from "./actions";
 
 const INITIAL: ContactState = { status: "idle", values: {}, invalid: [] };
 
+/** The same request as an email in the visitor's own mail app, for when sending fails. */
+const asEmail = ({ name = "", company = "", message = "" }: ContactState["values"]) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(`${name}, ${company}`)}&body=${encodeURIComponent(message)}`;
+
 export function ContactForm({ t }: { t: Dictionary["contact"] }) {
   const [state, action, pending] = useActionState(requestCall, INITIAL);
+  const box = useRef<HTMLTextAreaElement>(null);
+
+  // Someone arriving from the engine check finds their answers already in the message.
+  useEffect(() => {
+    try {
+      const results = sessionStorage.getItem(CHECK_KEY);
+      if (results && box.current && !box.current.value) box.current.value = `\n\n${results}`;
+    } catch {
+      // No storage, nothing to fill in.
+    }
+  }, []);
 
   if (state.status === "success") {
     return (
@@ -61,11 +78,18 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
         <label htmlFor="website">
           {t.website} <small>({t.optional})</small>
         </label>
-        <input id="website" name="website" inputMode="url" autoComplete="url" dir="ltr" defaultValue={state.values.website} />
+        <input
+          id="website"
+          name="website"
+          inputMode="url"
+          autoComplete="url"
+          dir="ltr"
+          defaultValue={state.values.website}
+        />
       </div>
       <div className="form-wide">
         <label htmlFor="message">{t.message}</label>
-        <textarea {...message.input} rows={5} />
+        <textarea {...message.input} ref={box} rows={6} />
         {message.error}
       </div>
       <div className="form-trap" aria-hidden="true">
@@ -79,6 +103,11 @@ export function ContactForm({ t }: { t: Dictionary["contact"] }) {
         <p role="alert" className="form-status">
           {state.status === "failure" ? t.failure : state.status === "invalid" ? t.invalid : null}
         </p>
+        {state.status === "failure" && (
+          <a className="text-link" href={asEmail(state.values)}>
+            {t.failureEmail}
+          </a>
+        )}
       </div>
     </form>
   );

@@ -29,9 +29,11 @@ Then open http://localhost:3000. The address without a language goes to `/en` or
 | Contact email, social links | `src/content/site.ts` |
 | Colours, type, layout | `src/app/globals.css` |
 | Animations and page changes | `src/app/motion.css` |
-| How far the hero flower, sand and dots move | `src/components/living/lives.ts` |
+| Background films | `public/films`, with a still of each in `src/assets/films` (see below) |
 | Fonts | `src/app/fonts.css` |
-| Client logos | `src/assets/clients`, listed in `src/app/[lang]/page.tsx` |
+| Client logos | `src/assets/clients`, listed in `src/components/Clients.tsx` |
+
+Each film has four files, `name-1080` and `name-720` as `.webm` and `.mp4`, without sound and cut so the last frame meets the first. Browsers keep films for a year, so give a changed film a new name.
 
 In a headline, words inside `{braces}` are set in the serif (in Arabic, in the lighter weight).
 
