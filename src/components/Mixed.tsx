@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 export function Mixed({ text }: { text: string }) {
   let index = 0;
   const words = (part: string) =>
-    part.split(/(\s+)/).map((word) => {
+    part.split(/( +)/).map((word) => {
       if (!word.trim()) return word;
       const i = index++;
       return (
