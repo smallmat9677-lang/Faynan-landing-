@@ -4,7 +4,7 @@ The website of Faynan (فينان), a B2B marketing agency in Riyadh. Next.js 16
 
 ## Run it
 
-Needs [Node.js](https://nodejs.org) 20.9 or newer.
+Needs [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
 npm install
@@ -17,6 +17,7 @@ Then open http://localhost:3000. The address without a language goes to `/en` or
 | --- | --- |
 | `npm run dev` | Local site that updates as you edit |
 | `npm run build` then `npm start` | The production site, locally |
+| `npm run preview` | The site in Cloudflare's own runtime, locally |
 | `npm run lint`, `npm run typecheck` | Code checks |
 
 ## Change things
@@ -34,11 +35,24 @@ Then open http://localhost:3000. The address without a language goes to `/en` or
 
 In a headline, words inside `{braces}` are set in the serif (in Arabic, in the lighter weight).
 
+## Put it live on Cloudflare
+
+The site runs on Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare). `wrangler.jsonc` and `open-next.config.ts` hold the setup.
+
+1. In Cloudflare, open **Workers & Pages**, select **Create application**, then **GitHub**, and pick this repository.
+2. Use these settings, then select **Save and Deploy**:
+   - Project name: `faynan-website` (it must match `wrangler.jsonc`)
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+3. Every push to `main` now updates the site. The workers.dev address is kept out of search engines.
+
+To use faynan.agency, first add the domain to the same Cloudflare account and **check that all email records (MX, SPF, DKIM, DMARC) were copied** before changing the nameservers at Hostinger, or email will stop. Once the domain is active, add `faynan.agency` and `www.faynan.agency` under the Worker's **Settings, Domains & Routes**.
+
 ## Settings before launch
 
-Copy `.env.example` to `.env.local`, or add the same names in the hosting provider.
+Copy `.env.example` to `.env.local`, or add the last two in Cloudflare under the Worker's **Settings, Variables and Secrets**.
 
-- `NEXT_PUBLIC_SITE_URL`: the live address, for canonical links and the sitemap.
+- `NEXT_PUBLIC_SITE_URL`: only if the live address is not https://faynan.agency. It is read while building.
 - `RESEND_API_KEY` and `CONTACT_FROM`: deliver the contact form to the address in `src/content/site.ts` through [Resend](https://resend.com). Until both are set, the form tells visitors that it was not sent and gives them the email address.
 
 See [PLAN.md](PLAN.md) for the page plan and open points.

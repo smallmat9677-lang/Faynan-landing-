@@ -39,3 +39,7 @@ Every page exists in English (`/en`) and Arabic (`/ar`).
 - **Sections** (`src/app/motion.css`, run by `src/components/Motion.tsx`): each section has its own movement, such as headlines coming into focus word by word, "Activate" arriving with streaks, figures counting up and the Irtiqā' staircase opening step by step.
 - **Between pages**: a cross-fade with React's `<ViewTransition>`.
 - **Care**: a pause button in the hero stops all moving artwork, nothing moves when the visitor's device asks for reduced motion, artwork off screen is not drawn, and slow devices draw it at a lower resolution. Without JavaScript the pages are complete.
+
+## Hosting
+
+Cloudflare Workers through OpenNext, chosen by Monzir. All pages are built ahead of time and served from Cloudflare's network; no database or paid storage is needed. Language redirects live in `next.config.ts` instead of `proxy.ts`, because OpenNext's support for `proxy.ts` is still experimental. Steps are in the README.
