@@ -12,7 +12,7 @@ export function Dunes({ stages }: { stages: Dictionary["method"]["stages"] }) {
           <li key={stage.latin} data-reveal-when={i === 0 ? "" : undefined}>
             <span lang="ar" className="arabic">
               {stage.arabic}
-            </span>
+            </span>{" "}
             <span>{stage.name}</span>
           </li>
         ))}
